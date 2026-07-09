@@ -6,148 +6,55 @@
 <title>Protel Cloud Demo Trainer — Planet KAM Team</title>
 <style>
   :root {
-    --black: #0D0D0D;
-    --white: #FFFFFF;
-    --surface: #F5F5F3;
-    --surface2: #EBEBEA;
-    --border: #DCDCDA;
-    --border-strong: #BBBBB8;
-    --text-primary: #0D0D0D;
-    --text-secondary: #555553;
-    --text-muted: #8C8C8A;
-    --accent: #D4005A;
-    --accent-light: #FFF0F5;
-    --accent-mid: #FFCCE0;
-    --green: #1A7A44;
-    --green-light: #E8F5ED;
-    --red: #B91C1C;
-    --red-light: #FEF2F2;
-    --blue: #1D4ED8;
-    --blue-light: #EFF6FF;
-    --amber: #92400E;
-    --amber-light: #FFFBEB;
-    --radius-sm: 6px;
-    --radius: 10px;
-    --radius-lg: 14px;
-    --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
-    --shadow-md: 0 4px 12px rgba(0,0,0,0.10);
+    --black: #0D0D0D; --white: #FFFFFF; --surface: #F5F5F3; --surface2: #EBEBEA;
+    --border: #DCDCDA; --border-strong: #BBBBB8; --text-primary: #0D0D0D;
+    --text-secondary: #555553; --text-muted: #8C8C8A; --accent: #D4005A;
+    --accent-light: #FFF0F5; --accent-mid: #FFCCE0; --green: #1A7A44;
+    --green-light: #E8F5ED; --red: #B91C1C; --red-light: #FEF2F2;
+    --blue: #1D4ED8; --blue-light: #EFF6FF; --amber: #92400E; --amber-light: #FFFBEB;
+    --purple: #5B21B6; --purple-light: #F5F3FF;
+    --radius-sm: 6px; --radius: 10px; --radius-lg: 14px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.08); --shadow-md: 0 4px 12px rgba(0,0,0,0.10);
   }
-
   * { box-sizing: border-box; margin: 0; padding: 0; }
-
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
-    background: var(--surface);
-    color: var(--text-primary);
-    min-height: 100vh;
-    line-height: 1.5;
-  }
-
-  /* HEADER */
-  .header {
-    background: var(--black);
-    color: var(--white);
-    padding: 1rem 1.5rem;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-  }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif; background: var(--surface); color: var(--text-primary); min-height: 100vh; line-height: 1.5; }
+  .header { background: var(--black); color: var(--white); padding: 1rem 1.5rem; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; }
   .header-brand { display: flex; align-items: center; gap: 10px; }
   .header-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
-  .header-title { font-size: 14px; font-weight: 600; letter-spacing: 0.01em; }
+  .header-title { font-size: 14px; font-weight: 600; }
   .header-sub { font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 1px; }
   .header-badge { font-size: 11px; background: var(--accent); color: white; padding: 3px 8px; border-radius: 20px; font-weight: 500; }
-
-  /* TABS */
   .tabs-wrap { background: var(--white); border-bottom: 1px solid var(--border); padding: 0 1.5rem; display: flex; gap: 0; overflow-x: auto; }
-  .tab-btn { padding: 14px 18px; font-size: 13px; font-weight: 500; color: var(--text-secondary); cursor: pointer; border-bottom: 2px solid transparent; white-space: nowrap; transition: color 0.15s, border-color 0.15s; }
+  .tab-btn { padding: 14px 16px; font-size: 13px; font-weight: 500; color: var(--text-secondary); cursor: pointer; border-bottom: 2px solid transparent; white-space: nowrap; transition: color 0.15s, border-color 0.15s; }
   .tab-btn:hover { color: var(--text-primary); }
   .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
-
-  /* LAYOUT */
   .main { max-width: 860px; margin: 0 auto; padding: 1.5rem; }
-
-  /* PROGRESS */
   .progress-wrap { margin-bottom: 1.5rem; }
   .progress-label { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-muted); margin-bottom: 6px; }
   .progress-bar { height: 5px; background: var(--surface2); border-radius: 3px; overflow: hidden; }
   .progress-fill { height: 100%; background: var(--accent); border-radius: 3px; transition: width 0.4s ease; }
-
-  /* SECTION NAV */
   .section-nav { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 1.5rem; }
-  .nav-pill {
-    font-size: 12px; padding: 5px 11px; border-radius: 20px;
-    border: 1px solid var(--border); cursor: pointer;
-    color: var(--text-secondary); background: var(--white);
-    transition: all 0.15s;
-  }
+  .nav-pill { font-size: 12px; padding: 5px 11px; border-radius: 20px; border: 1px solid var(--border); cursor: pointer; color: var(--text-secondary); background: var(--white); transition: all 0.15s; }
   .nav-pill:hover { border-color: var(--accent); color: var(--accent); }
   .nav-pill.done { background: var(--green-light); color: var(--green); border-color: #A7D9BA; }
   .nav-pill.current { background: var(--black); color: var(--white); border-color: var(--black); }
-
-  /* CARD */
-  .card {
-    background: var(--white); border: 1px solid var(--border);
-    border-radius: var(--radius-lg); padding: 1.5rem;
-    margin-bottom: 1rem; box-shadow: var(--shadow);
-  }
+  .card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.5rem; margin-bottom: 1rem; box-shadow: var(--shadow); }
   .card-title { font-size: 19px; font-weight: 600; margin-bottom: 3px; }
   .card-sub { font-size: 13px; color: var(--text-muted); margin-bottom: 1.25rem; }
-
-  /* LABELS */
-  .block-label {
-    font-size: 11px; font-weight: 600; color: var(--text-muted);
-    text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 8px;
-  }
-
-  /* SCREENSHOT PLACEHOLDER */
-  .screenshot-placeholder {
-    background: var(--surface); border: 1.5px dashed var(--border-strong);
-    border-radius: var(--radius); padding: 2rem 1rem;
-    text-align: center; font-size: 13px; color: var(--text-muted);
-    margin-bottom: 1.25rem;
-  }
-  .screenshot-placeholder .ph-icon { font-size: 24px; margin-bottom: 6px; }
+  .block-label { font-size: 11px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 8px; }
+  .screenshot-placeholder { background: var(--surface); border: 1.5px dashed var(--border-strong); border-radius: var(--radius); padding: 2rem 1rem; text-align: center; font-size: 13px; color: var(--text-muted); margin-bottom: 1.25rem; }
   .screenshot-img { width: 100%; border-radius: var(--radius); border: 1px solid var(--border); margin-bottom: 1.25rem; display: block; }
-
-  /* CLICK PATH */
   .clickpath-list { list-style: none; padding: 0; margin-bottom: 1.25rem; }
-  .clickpath-item {
-    display: flex; align-items: flex-start; gap: 10px;
-    padding: 8px 10px; font-size: 13px; line-height: 1.5;
-    border-bottom: 1px solid var(--surface);
-  }
+  .clickpath-item { display: flex; align-items: flex-start; gap: 10px; padding: 8px 10px; font-size: 13px; line-height: 1.5; border-bottom: 1px solid var(--surface); }
   .clickpath-item:last-child { border-bottom: none; }
-  .clickpath-num {
-    min-width: 22px; height: 22px; border-radius: 50%;
-    background: var(--black); color: white;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 11px; font-weight: 600; flex-shrink: 0; margin-top: 1px;
-  }
+  .clickpath-num { min-width: 22px; height: 22px; border-radius: 50%; background: var(--black); color: white; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; flex-shrink: 0; margin-top: 1px; }
   .clickpath-arrow { color: var(--accent); font-weight: 600; }
-
-  /* TALK TRACK */
   .talktrack { font-size: 14px; line-height: 1.75; color: var(--text-primary); margin-bottom: 1.25rem; }
-
-  /* HIGHLIGHTS */
   .highlights-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 1.25rem; }
-  .highlight-chip {
-    font-size: 12px; padding: 4px 11px; border-radius: 20px;
-    background: var(--accent-light); color: var(--accent); border: 1px solid var(--accent-mid);
-    font-weight: 500;
-  }
-
-  /* NOTES */
-  .notes-box {
-    background: var(--amber-light); border-left: 3px solid #F59E0B;
-    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-    padding: 10px 14px; font-size: 13px; color: var(--amber); line-height: 1.6;
-  }
-
-  /* NAV BUTTONS */
+  .highlight-chip { font-size: 12px; padding: 4px 11px; border-radius: 20px; background: var(--accent-light); color: var(--accent); border: 1px solid var(--accent-mid); font-weight: 500; }
+  .notes-box { background: var(--amber-light); border-left: 3px solid #F59E0B; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; padding: 10px 14px; font-size: 13px; color: var(--amber); line-height: 1.6; margin-bottom: 1rem; }
+  .warning-box { background: var(--red-light); border-left: 3px solid #EF4444; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; padding: 10px 14px; font-size: 13px; color: var(--red); line-height: 1.6; margin-bottom: 1rem; }
+  .info-box { background: var(--blue-light); border-left: 3px solid #3B82F6; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; padding: 10px 14px; font-size: 13px; color: var(--blue); line-height: 1.6; margin-bottom: 1rem; }
   .nav-buttons { display: flex; justify-content: space-between; align-items: center; margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--surface2); }
   .mark-done-label { display: flex; align-items: center; gap: 7px; font-size: 13px; color: var(--text-secondary); cursor: pointer; }
   .mark-done-label input { width: 16px; height: 16px; accent-color: var(--green); }
@@ -157,23 +64,16 @@
   .btn-primary { background: var(--black); color: white; border-color: var(--black); }
   .btn-primary:hover:not(:disabled) { background: #333; }
   .btn-pair { display: flex; gap: 8px; }
-
+  .section-divider { height: 1px; background: var(--surface2); margin: 1.25rem 0; }
   /* TELEPROMPTER */
   .tp-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
   .tp-section-label { font-size: 13px; font-weight: 500; color: var(--text-secondary); }
   .tp-counter { font-size: 12px; color: var(--text-muted); background: var(--surface); padding: 3px 10px; border-radius: 20px; }
-  .tp-stage {
-    background: var(--black); color: var(--white);
-    border-radius: var(--radius-lg); padding: 3rem 2rem;
-    min-height: 220px; display: flex; flex-direction: column;
-    justify-content: center; align-items: center;
-    text-align: center; margin-bottom: 1rem; position: relative;
-  }
+  .tp-stage { background: var(--black); color: var(--white); border-radius: var(--radius-lg); padding: 3rem 2rem; min-height: 220px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; margin-bottom: 1rem; position: relative; }
   .tp-line { font-size: 18px; line-height: 1.6; max-width: 680px; }
   .tp-hint { font-size: 11px; color: rgba(255,255,255,0.3); position: absolute; bottom: 1rem; }
   .tp-controls { display: flex; justify-content: center; gap: 8px; margin-bottom: 1rem; flex-wrap: wrap; }
   .tp-section-nav { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--surface2); }
-
   /* QUIZ */
   .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 1.5rem; }
   .stat-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem; text-align: center; box-shadow: var(--shadow); }
@@ -186,8 +86,28 @@
   .quiz-opt:hover { border-color: var(--border-strong); background: var(--surface); }
   .quiz-opt.reveal-correct { background: var(--green-light); border-color: #A7D9BA; color: var(--green); font-weight: 500; }
   .quiz-opt.selected-wrong { background: var(--red-light); border-color: #FCA5A5; color: var(--red); }
-  .reset-link { font-size: 12px; color: var(--text-muted); cursor: pointer; text-decoration: underline; display: inline-block; margin-top: 1rem; }
-
+  /* TRUE FALSE */
+  .tf-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem 1.25rem; margin-bottom: 10px; box-shadow: var(--shadow); }
+  .tf-q { font-size: 14px; font-weight: 600; margin-bottom: 10px; line-height: 1.4; }
+  .tf-options { display: flex; gap: 8px; }
+  .tf-opt { flex: 1; padding: 10px; border-radius: var(--radius-sm); border: 1px solid var(--border); cursor: pointer; font-size: 14px; font-weight: 500; text-align: center; transition: all 0.15s; }
+  .tf-opt:hover { background: var(--surface); }
+  .tf-opt.reveal-correct { background: var(--green-light); border-color: #A7D9BA; color: var(--green); }
+  .tf-opt.selected-wrong { background: var(--red-light); border-color: #FCA5A5; color: var(--red); }
+  .tf-explanation { font-size: 13px; color: var(--text-secondary); margin-top: 8px; padding: 8px 10px; background: var(--surface); border-radius: var(--radius-sm); line-height: 1.5; display: none; }
+  .tf-explanation.show { display: block; }
+  /* GM HYPOTHETICALS */
+  .gm-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; margin-bottom: 12px; box-shadow: var(--shadow); }
+  .gm-question { font-size: 14px; font-weight: 600; color: var(--text-primary); margin-bottom: 10px; display: flex; align-items: flex-start; gap: 8px; }
+  .gm-tag { font-size: 11px; padding: 2px 8px; border-radius: 20px; font-weight: 500; white-space: nowrap; margin-top: 2px; flex-shrink: 0; }
+  .tag-ops { background: var(--blue-light); color: var(--blue); }
+  .tag-tech { background: var(--purple-light); color: var(--purple); }
+  .tag-payments { background: var(--accent-light); color: var(--accent); }
+  .tag-integrations { background: var(--amber-light); color: var(--amber); }
+  .gm-reveal-btn { font-size: 12px; padding: 6px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--surface); cursor: pointer; color: var(--text-secondary); margin-bottom: 8px; transition: all 0.15s; }
+  .gm-reveal-btn:hover { background: var(--black); color: white; border-color: var(--black); }
+  .gm-answer { font-size: 13px; line-height: 1.7; color: var(--text-secondary); display: none; padding: 10px 12px; background: var(--surface); border-radius: var(--radius-sm); border-left: 3px solid var(--green); }
+  .gm-answer.show { display: block; }
   /* CHECKLIST */
   .checklist-item { display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--surface2); }
   .checklist-item:last-child { border-bottom: none; }
@@ -197,29 +117,29 @@
   .cert-progress { background: var(--accent-light); border: 1px solid var(--accent-mid); border-radius: var(--radius); padding: 1rem 1.25rem; margin-bottom: 1rem; text-align: center; }
   .cert-num { font-size: 30px; font-weight: 700; color: var(--accent); }
   .cert-label { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
-
-  /* HOSTING NOTE */
-  .hosting-banner {
-    background: var(--blue-light); border: 1px solid #BFDBFE;
-    border-radius: var(--radius); padding: 12px 14px;
-    font-size: 13px; color: #1E40AF; margin-bottom: 1.5rem; line-height: 1.6;
-  }
-
-  /* DIVIDER */
-  .section-divider { height: 1px; background: var(--surface2); margin: 1.25rem 0; }
-
+  /* PARTNERS */
+  .partner-coming { background: var(--surface); border: 1.5px dashed var(--border-strong); border-radius: var(--radius-lg); padding: 2rem; text-align: center; margin-bottom: 1rem; }
+  .partner-coming-icon { font-size: 32px; margin-bottom: 8px; }
+  .partner-coming-title { font-size: 16px; font-weight: 600; margin-bottom: 6px; }
+  .partner-coming-sub { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+  .partner-category { margin-bottom: 1.5rem; }
+  .partner-category-title { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 10px; }
+  .partner-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; }
+  .partner-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; box-shadow: var(--shadow); }
+  .partner-name { font-size: 14px; font-weight: 600; margin-bottom: 3px; }
+  .partner-desc { font-size: 12px; color: var(--text-muted); line-height: 1.4; }
+  .partner-badge { display: inline-block; font-size: 10px; padding: 2px 7px; border-radius: 20px; font-weight: 500; margin-top: 6px; }
+  .badge-preferred { background: var(--accent-light); color: var(--accent); }
+  .badge-certified { background: var(--green-light); color: var(--green); }
+  .reset-link { font-size: 12px; color: var(--text-muted); cursor: pointer; text-decoration: underline; display: inline-block; margin-top: 1rem; }
   @media (max-width: 600px) {
-    .main { padding: 1rem; }
-    .header { padding: 0.75rem 1rem; }
-    .tabs-wrap { padding: 0 1rem; }
-    .tp-line { font-size: 16px; }
-    .stats-row { grid-template-columns: repeat(3, 1fr); gap: 6px; }
-    .stat-num { font-size: 20px; }
+    .main { padding: 1rem; } .header { padding: 0.75rem 1rem; }
+    .tabs-wrap { padding: 0 1rem; } .tp-line { font-size: 16px; }
+    .stats-row { gap: 6px; } .stat-num { font-size: 20px; }
   }
 </style>
 </head>
 <body>
-
 <div class="header">
   <div class="header-brand">
     <div class="header-dot"></div>
@@ -230,515 +150,419 @@
   </div>
   <div class="header-badge">Mandatory</div>
 </div>
-
 <div class="tabs-wrap">
-  <div class="tab-btn active" data-tab="study">📖 Study mode</div>
+  <div class="tab-btn active" data-tab="study">📖 Study</div>
   <div class="tab-btn" data-tab="teleprompter">🎙 Teleprompter</div>
+  <div class="tab-btn" data-tab="truefalse">⚡ True or False</div>
   <div class="tab-btn" data-tab="quiz">🧠 Quiz</div>
-  <div class="tab-btn" data-tab="checklist">✅ Pre-demo checklist</div>
+  <div class="tab-btn" data-tab="gm">🏨 GM Questions</div>
+  <div class="tab-btn" data-tab="checklist">✅ Checklist</div>
+  <div class="tab-btn" data-tab="partners">🤝 Partners</div>
 </div>
-
 <div class="main">
   <div id="study-view"></div>
   <div id="teleprompter-view" style="display:none;"></div>
+  <div id="truefalse-view" style="display:none;"></div>
   <div id="quiz-view" style="display:none;"></div>
+  <div id="gm-view" style="display:none;"></div>
   <div id="checklist-view" style="display:none;"></div>
+  <div id="partners-view" style="display:none;"></div>
 </div>
-
 <script>
 (function(){
-
-var SECTIONS = [
-  {
-    id:"intro", title:"Introduction & home screen", sub:"Set the scene before touching the screen",
-    talktrack:"Before logging in, set the scene: protel Cloud is a native cloud product, first released in 2009, built in the cloud for the cloud. We partner with AWS — the largest cloud computing provider in the world. The new UI was released in 2020 and 2,700 customers have already been migrated onto it. We release every month with zero downtime. On the home screen, walk left to right: multi-hotel chain access, then the PMS features. Click the logged-in user, show 'My Profile', and switch on dark mode to show personalisation. Mention CLOUD is fully responsive on any browser or device. The dashboard works like an overview: property pulse (occupancy, ADR, total rev split by cost center), reservation pulse (rooms available, VIPs in house, first-time guests, loyalty members), history pulse, and pickup pulse showing pickup day by day.",
-    highlights:["Native cloud since 2009","AWS partnership","Zero-downtime monthly releases","Multi-hotel chain access","Reservation Enquiry button","Elastic (FASI) search","Fully responsive, any device"],
-    notes:"There is no limit on login accounts or integrations. You can switch between hotels freely. Dashboard is the overview — use it to orient the prospect before diving into functionality.",
-    screenshot:null,
-    clickpath:[
-      "Log in → home screen appears automatically",
-      "Left sidebar → multi-hotel chain switcher (top left)",
-      "Click logged-in user (bottom left) → My Profile → switch Dark Mode on",
-      "Walk dashboard left to right: Arrivals / Departures / In House / Move tiles",
-      "Scroll down: Occupancy → Available → Out of Order → Out of Service",
-      "Point out Reservation Enquiry button (top right of dashboard)"
-    ]
-  },
-  {
-    id:"reservation", title:"Reservation enquiry & creating a booking", sub:"The core sales-facing flow",
-    talktrack:"There are 3 ways to create a reservation. Room Plan: drag and drop onto the dates, add guest and rate code, book. Room Type Plan: same drag-and-drop approach. The preferred way is Reservation Enquiry: go to dashboard, click new reservation top right, type the guest name or create a new profile if they don't exist, click check. You'll see all rate codes and availability room by room — hover any rate code to see exactly what's included in that rate. Choose room type and rate code from the grid. The system will automatically prompt to send a payment link — click create and the reservation is made. On the reservation screen you can manage the rate night by night so each night can have a different rate, or manually override. Before adding to cart, explain the options: Cancel resets the choice, Book creates the reservation immediately and opens it, Add to Cart saves it to finalise later. Open the shopping basket and show the automated reminder — this prevents human error if you get interrupted mid-booking.",
-    highlights:["3 ways to book","Shopping basket + automated reminder","Total or average rate view","Hover rate code to preview inclusions","Sharer functionality on reservation screen","Payment link auto-sent to guest email"],
-    notes:"Rates are connected to Synix. There is also a two-way connection on SiteMinder — but this is only for rates already created in protel, not for creating new ones.",
-    screenshot:null,
-    clickpath:[
-      "Dashboard → click 'New reservation' button (top right)",
-      "Type guest name → select from dropdown or click 'Create new profile'",
-      "Enter stay dates and room count → click 'Check'",
-      "Hover over any rate code → preview what's included",
-      "Choose room type (column) + rate code (row) from the grid",
-      "System prompts: 'Send payment link?' → confirm → reservation created",
-      "On reservation screen: rate details tab → manage night-by-night rates",
-      "Alternative: click 'Add to Cart' → open shopping basket → show reminder"
-    ]
-  },
-  {
-    id:"traces", title:"Traces & packages", sub:"Operational notes and automated workflows",
-    talktrack:"In Traces, select a template — for example a prosecco bottle on arrival — assign it to a department or person, and decide if it's a standard note or an alert. Set validity: every day, a rule, or a specific time. Status is open or closed; if closed you can add comments. Packages combine multiple traces into one — for a special arrival you might bundle prosecco, chocolate box, and spa access into a single package template that distributes all the traces automatically across departments. Rules are tied to room type and rate code, so they can trigger automatically based on the booking.",
-    highlights:["Trace templates","Department and person assignment","Alert vs standard note","Packages bundle multiple traces","Rules tied to room type and rate code","Automatic trace distribution via packages"],
-    notes:"",
-    screenshot:null,
-    clickpath:[
-      "Open a reservation → click 'Traces' tab",
-      "Click '+' → select a trace template (e.g. prosecco)",
-      "Assign to department / person → set as note or alert",
-      "Set validity: every day / rule / specific time",
-      "To create a package: Traces → Packages → select template containing multiple items",
-      "Package auto-distributes all traces to relevant departments"
-    ]
-  },
-  {
-    id:"checkin", title:"Check-in wizard", sub:"Three-step guided flow with digital registration",
-    talktrack:"Go to dashboard, click arrivals, find the guest name using the filters. Double-click the reservation to open it. The check-in wizard has 3 steps accessed via the ellipses button. Step 1, Summary: confirm all reservation details are correct with the guest. You can do the pre-auth directly here — click Pre Auth under billing, open the cash register if it's the first check-in of the day, choose the terminal, enter the amount, and it saves automatically to the PMS. Step 2, Guest Details: optionally hand a tablet to the guest at the front desk so they can check and correct their own information, or use the digital signature functionality. Step 3, Room Allocation: see all room numbers and their features, select the room, click check in. If electronic key cards are in use there is one extra step for key cutting.",
-    highlights:["Standardised 3-step process","Pre-auth handled in Step 1","Digital signature in Step 2","Tablet self-service option for guest info","Automatic room assignment","Digital key cutting","Bulk check-in supported"],
-    notes:"",
-    screenshot:null,
-    clickpath:[
-      "Dashboard → Arrivals tile",
-      "Use filters to find guest name",
-      "Double-click reservation → reservation screen opens",
-      "Click ellipses (...) button → 'Check in Wizard'",
-      "Step 1 Summary → click 'Pre Auth' under Billing → open cash register → select terminal → enter amount → confirm",
-      "Step 2 Guest Details → hand tablet to guest or click digital signature",
-      "Step 3 Room Allocation → select room number → click 'Check in'",
-      "(If key cards active) → follow key cutting step"
-    ]
-  },
-  {
-    id:"roomplan", title:"Room plan & room type plan", sub:"Daily operations and room management",
-    talktrack:"Room Type Plan shows how many rooms remain available for each category on any given day — it gives an overview of availability, allotments, and occupancy across all room types. From here you can create a single or group reservation via drag and drop. Room Plan shows individual room status and can display up to 8 weeks of view. From the Room Plan you can schedule a room move by dragging a reservation to another room number — in the background the system indicates green if the room can be moved, or blue if it's occupied or pre-blocked. You can match and merge duplicate guest profiles directly from here. Daily rates can be changed on this screen and this is connected to Synix.",
-    highlights:["Room Type Plan: availability at a glance","Up to 8 weeks view in Room Plan","Drag and drop room moves","Green/blue indicator for move eligibility","Duplicate guest profile merge","Live rate changes","Create reservations from both views"],
-    notes:"",
-    screenshot:null,
-    clickpath:[
-      "Left sidebar → Front Desk → Room Type Plan",
-      "Show availability columns by room type across dates",
-      "Drag and drop across dates to create a group or single reservation",
-      "Left sidebar → Front Desk → Room Plan",
-      "Use 'Settings' (top right) to extend view up to 8 weeks",
-      "Search room button → search for specific room number",
-      "Drag reservation to new room → system shows green (can move) or blue (blocked/occupied)",
-      "Match & merge duplicates: right-click guest name → Merge profiles"
-    ]
-  },
-  {
-    id:"checkout", title:"Check-out & invoicing", sub:"Where the feature-richness really shows",
-    talktrack:"From the dashboard, go to departures, choose the guest, click checkout. The invoice screen shows all line items. You can add an unlimited number of invoices and drag and drop charges between them — for example, splitting accommodation onto one invoice and consumption such as the bar bill onto another. This is extremely useful when a guest's employer covers the room but not their personal expenses. Click payment and choose the method. If an invoice needs to go to a company, the money symbol next to the name indicates it's linked to a fiscal account — you can use a pre-auth already saved on the account, or take payment via the terminal. The Planet terminal auto-detects the card type, you just select EFT. Click check out, close invoice. There's also check out with open balance — useful if the guest is in a hurry but is still in the hotel having lunch, for example. You check out the room without closing the invoice.",
-    highlights:["Unlimited invoices","Drag and drop charges between invoices","Split invoices freely","Auto card-type detection on Planet terminal","Check out with open balance","Bulk check-out","Digital invoice via tablet"],
-    notes:"",
-    screenshot:null,
-    clickpath:[
-      "Dashboard → Departures tile",
-      "Select guest → click 'Check out'",
-      "Invoice screen opens → shows all charges",
-      "Click 'Add invoice' to create a second invoice",
-      "Drag and drop charges between invoices as needed",
-      "Click 'Payment' → choose payment method (EFT, cash, etc.)",
-      "If sending to company: click money symbol name → use pre-auth or terminal",
-      "Click 'Check out' → 'Close invoice'",
-      "Alternative: 'Check out with open balance' → checks out room, invoice stays open"
-    ]
-  },
-  {
-    id:"housekeeping", title:"Housekeeping", sub:"Mobile-first operational tool",
-    talktrack:"The housekeeping dashboard mirrors the main dashboard but summarised by housekeeping room status — clean, dirty, touched, checked, cleaning, out of service, out of order. The entire module works on mobile, which is especially useful for housekeepers working on the floor. From the management screen you can update room status via drag and drop, and filter by heading to remove rooms from view. You can see all rooms and adjust occupancy count, HK status, and room-specific notes. Any room issue can be reported as a work task that routes directly to technical or maintenance staff. You can create trace rules and even post minibar consumption from here. Set up attendance sheets: add your team members and protel auto-distributes work equally across them. You can rebalance manually afterwards. Sheets can print person-by-person or push to mobile — mobile is the better option as it also supports lost-and-found logging and live trace updates.",
-    highlights:["Full mobile responsive design","Work tasks route to maintenance instantly","Attendant sheets auto-distribute rooms equally","Sheets print in multiple languages","Integrated lost and found","Minibar posting from housekeeping","Drag and drop room status management"],
-    notes:"",
-    screenshot:null,
-    clickpath:[
-      "Left sidebar → Housekeeping → Dashboard",
-      "Overview of all rooms by HK status (clean, dirty, touched, etc.)",
-      "Left sidebar → Housekeeping → Management",
-      "Click any column header to filter (e.g. Clean removes clean rooms from view)",
-      "Drag and drop room to new status",
-      "Click a room → adjust occupancy, HK status, add note or work task",
-      "Left sidebar → Housekeeping → Attendance Sheets",
-      "Add team members → protel auto-distributes rooms → click Save & Print",
-      "Left sidebar → Housekeeping → Lost and Found → create new item"
-    ]
-  },
-  {
-    id:"profiles", title:"Guest profiles", sub:"Built for luxury-level guest data",
-    talktrack:"Protel Cloud is designed thinking of luxury hotels, where you need to capture a lot of customer information. You can add multiple addresses, link corporate guests to a company profile, and add their occupation, licence plate, and passport number. In the user-defined section you can create fully custom tabs and add any field your property needs — these are entirely bespoke. In profile preferences, automatic room preferences will automatically place a guest into their preferred category or room type when making a new reservation. The marketing section links fields to your CRM. Membership cards capture loyalty programme details. Profile documents capture document number and place of issue — note we are not permitted to store copies of guest identity documents themselves — but you can attach any PDF, Word document, or file to the guest profile. The profile is also GDPR-compliant, with full privacy and data processing settings built in.",
-    highlights:["Multiple addresses per profile","Company profile linking for corporates","Fully custom user-defined fields and tabs","Automatic room preference assignment","CRM marketing field linking","Loyalty programme / membership cards","GDPR privacy settings built in","Document and file attachments"],
-    notes:"Cannot store actual copies of guest ID documents — only document number and place of issue.",
-    screenshot:null,
-    clickpath:[
-      "Dashboard → search bar (top) → type guest name",
-      "Open guest profile → tour all tabs: Contact, Address, Personal Info, Additional Info, User Defined",
-      "Preferences tab → room preferences → automatic assignment on booking",
-      "Marketing tab → link CRM fields",
-      "Membership Cards tab → add loyalty programme",
-      "Documents tab → add document number and issue details",
-      "Attachments tab → upload any PDF, Word, image file",
-      "Security tab (top right of profile) → show GDPR / data processing settings"
-    ]
-  },
-  {
-    id:"nightaudit", title:"Night audit & end of day", sub:"Mandatory daily close — do not skip",
-    talktrack:"End of Day runs every night and is mandatory to execute — it cannot be skipped. The night audit closes the payment machine because we use pre-authorisation management with an automatic top-up system. Each night, the system checks the pre-auth amount against the folio balance. If the folio balance is higher than the pre-auth, the pre-auth amount is automatically adjusted upward to match — so you're never left exposed. It also manages the automated deposit collection: a payment link is sent to the client automatically, and the system tracks whether the deposit has been received.",
-    highlights:["Mandatory — must run every night","Closes payment machine at end of day","Automatic pre-auth top-up if folio exceeds pre-auth","Automated deposit collection link sent to guest","Folio vs pre-auth reconciliation is automatic"],
-    notes:"This is a critical compliance and payments process. Emphasise to KAMs that hotels cannot skip this step — it has downstream effects on payment reconciliation.",
-    screenshot:null,
-    clickpath:[
-      "Left sidebar → End of Day",
-      "Review checklist items before proceeding",
-      "Click 'Start End of Day'",
-      "System runs pre-auth check: folio vs pre-auth balance comparison",
-      "Pre-auth automatically adjusted if folio exceeds it",
-      "Deposit collection status checked and payment link sent if outstanding",
-      "End of Day completes → system ready for next business day"
-    ]
-  },
-  {
-    id:"central", title:"protel Central", sub:"Multi-property management from one environment",
-    talktrack:"protel Central has 3 pillars. First, Central Profiles: the same guest profile is shared across all hotels in the chain — demonstrate this by finding a profile in Central, making a change in one PMS property, then returning to Central to show the change has followed you. Second, Central Reservations: you can add, edit, or delete reservations across all properties without logging in and out of each individual PMS — cover the reservation enquiry, the reservations screen, and the multi-property room type plan view. Third, Central Configuration: build a configuration shell and copy it to one or many hotels at once — demonstrate by copying a simple configuration item and then logging into each property's system data to show it now exists everywhere.",
-    highlights:["Single profile shared across all properties","Edit reservations for any property from one screen","Multi-property room type plan","Configuration copied to multiple hotels at once","No need to log in and out per property"],
-    notes:"",
-    screenshot:null,
-    clickpath:[
-      "Top of left sidebar → switch from PMS to Central module",
-      "Central Profiles → search a guest → open profile",
-      "Go back to a PMS property → find the same profile → make a change",
-      "Return to Central → show the change is reflected",
-      "Central → Reservations → Reservation Enquiry → select multiple properties",
-      "Central → Room Type Plan → multi-property availability view",
-      "Central → System Data → Configuration → select item → copy to multiple hotels",
-      "Log in to a hotel property → System Data → confirm configuration item exists"
-    ]
-  },
-  {
-    id:"groups", title:"Groups & allotments", sub:"Blocking rooms for parties and contracts",
-    talktrack:"protel Cloud has two methods of blocking rooms. Quick Groups are for smaller parties — from the Room Plan or Room Type Plan, create a Quick Group of 5 rooms in seconds. This is much faster than most other PMS systems. Open a previously prepared Quick Group and demonstrate adding a new or existing reservation to it. Allotments are for larger contracted arrangements where the hotel needs to ensure a certain quantity of rooms stays available only for specific customers. Open an existing allotment, reference the different allotment types such as deducting versus non-deducting, and make reference to the guarantee and cancellation policies. Then import a prepared rooming list using the mapping tool, and show that there is also a more manual rooming list update flow that does not require accessing each reservation individually.",
-    highlights:["Quick Groups created in seconds from Room Plan","Deducting vs non-deducting allotment types","Rooming list import with mapping tool","Manual rooming list update without per-reservation access","Guarantee and cancellation policies on allotments","Reservations attach to groups or allotments"],
-    notes:"Ask Marcel for the exact practical difference between deducting and non-deducting allotments — this is referenced in source materials but not explained in detail.",
-    screenshot:null,
-    clickpath:[
-      "Front Desk → Room Plan → drag across multiple rooms → 'Create Quick Group'",
-      "Set group dates and name → confirm",
-      "Open previously prepared Quick Group → click 'Add Reservation'",
-      "Left sidebar → Groups → Allotments → open existing allotment",
-      "Reference allotment type (deducting / non-deducting) and guarantee policy",
-      "Allotment → click 'Import Rooming List' → upload prepared file",
-      "Mapping tool appears → match columns → confirm import",
-      "Show manual rooming list update (without opening each reservation individually)"
-    ]
-  },
-  {
-    id:"reporting", title:"Reporting & analytics", sub:"100+ reports, active lists, and live analytics",
-    talktrack:"There are three things to cover in reporting. First, the full standard PMS reporting suite — run the Manager's Report as a clear example, point out the file format options, the multiple filter options, and the ability to send via email directly from the system. Second, Active Lists — these are customisable system screens that are also printable. Demonstrate this by navigating to the Arrivals list, making a change to the columns, saving it, and then reopening it via User Defined Lists to show it has been saved. Third, Analytics — walk through each individual pulse on the analytics dashboard and point out the graphs and level of detail available. There are more than 100 standard reports available.",
-    highlights:["100+ standard reports","Multiple file format options","Send report via email from system","Active Lists: customisable and printable","User Defined Lists for saved views","Analytics with property, reservation, history and pickup pulses"],
-    notes:"",
-    screenshot:null,
-    clickpath:[
-      "Left sidebar → Reporting",
-      "Select 'Manager's Report' → run report → show file format options (PDF, Excel, etc.)",
-      "Click 'Send via Email' → demonstrate sending directly from system",
-      "Left sidebar → Reporting → Active Lists → Arrivals",
-      "Customise columns → save → reopen from User Defined Lists to confirm saved",
-      "Left sidebar → Analytics",
-      "Walk through each pulse: Property, Reservation, History, Pickup",
-      "Point out graphs, date ranges, and drill-down options"
-    ]
-  },
-  {
-    id:"mice", title:"MICE", sub:"Meetings, incentives, conferences and events",
-    talktrack:"protel Cloud includes a full MICE module. Start with the Event Plan — a screen that looks very similar to the Room Plan. Open a previously created event that already has multiple agenda items. Highlight the concept of being able to define a detailed agenda for each event, and that multiple rooms can be booked for the same event. Mention the History button where all changes to an event can be tracked. Cover Bookable Features, where all MICE equipment such as projectors or AV gear can be booked and tracked together with the in-house events. Finally, show the reservations attached to the event and explain that these are linked in the system and can be added or removed at any time.",
-    highlights:["Event Plan mirrors Room Plan layout","Detailed agenda per event","Multiple rooms per event","Full change history tracking","Bookable equipment features","Linked room reservations, addable and removable"],
-    notes:"MICE is context-dependent — lead with it if the prospect manages conference facilities. Skip or keep brief otherwise.",
-    screenshot:null,
-    clickpath:[
-      "Left sidebar → MICE",
-      "Event Plan screen opens (similar to Room Plan)",
-      "Open a previously created event",
-      "Show Agenda tab → multiple agenda items and timing",
-      "Show Rooms tab → multiple rooms booked for same event",
-      "Click History button (top of event) → show all tracked changes",
-      "Show Bookable Features tab → equipment items linked to event",
-      "Show Reservations tab → linked room reservations"
-    ]
-  },
-  {
-    id:"ar", title:"Accounts receivable", sub:"Optional — include only if time allows or specifically requested",
-    talktrack:"Accounts Receivable is another useful feature to include if you have time or if the customer specifically asks. Navigate to Accounts Receivable Overview and point out the standard aging view — showing debt by time bracket. Then move to Incoming Payments and Payments History and show how easy it is to track and post incoming payments, including with commission deductions. Using a pre-existing example, access an invoice from the Accounts Receivable screen. Move to the Payment Reminder screen and show the multiple template options for issuing payment reminder letters — Reminder 1, 2, 3 and so on.",
-    highlights:["Standard aging debt overview","Easy incoming payment posting","Commission deduction tracking","Unlimited reminder letter templates","Payment history tracking","Access invoices directly from AR"],
-    notes:"Nice-to-have feature. Include if the prospect manages corporate accounts or has significant debt volume. Otherwise skip.",
-    screenshot:null,
-    clickpath:[
-      "Left sidebar → Cashiering → Accounts Receivable",
-      "Overview tab → aging view (0-30, 30-60, 60-90, 90+ days)",
-      "Click account → view outstanding invoices",
-      "Incoming Payments tab → post a payment → show commission deduction option",
-      "Payment History tab → confirm payment recorded",
-      "Payment Reminder tab → select template → Reminder 1 / 2 / 3"
-    ]
-  }
+var SECTIONS=[
+  {id:"before",title:"Before you demo — key principles",sub:"Read this before every customer meeting",
+  talktrack:"The dashboard presentation alone does around 70% of the work of a first-level demo. In many first meetings, trade shows, or qualification calls, you may not need to go deeper at all. Never deliver the same standard demo to every customer. The goal is to show the right features in the right order based on what the customer told you. Always adapt by customer type: for a 5-star luxury hotel, spend more time on guest profiles, preferences, and personalised service. For a business hotel, focus on company profiles, corporate accounts, invoicing, and recurring business travellers. For a multi-property group, lead with Central, reporting, and scalability. The core message to repeat throughout every demo: protel Cloud is easy to use, easy to learn, and easy to teach. And the Planet differentiator: PMS and payments work together in one seamless workflow — this is unique to Planet versus any other PMS vendor.",
+  highlights:["Dashboard = 70% of a first-level demo","Easy to use, easy to learn, easy to teach","Adapt to customer type every time","Planet: PMS + payments in one workflow","Never overpromise native functionality"],
+  notes:"Important: protel Cloud is not an all-in-one solution with native POS, CRM, RMS and channel management. Much of the value comes from the open ecosystem and integration with the right partners. Always identify the client's existing systems first and validate integration scope before committing to the customer.",
+  clickpath:[],screenshot:null},
+  {id:"intro",title:"Introduction & home screen",sub:"Set the scene before touching the screen",
+  talktrack:"Before logging in, set the scene: protel Cloud is a native cloud product, first released in 2009, built in the cloud for the cloud. We partner with AWS — the largest cloud computing provider in the world, hosted in European data centres with enterprise-grade security. The new UI was released in 2020 and 2,700 customers have already been migrated onto it. We release every month with zero downtime — the hotel never manages servers or upgrades, they stay focused on operations. On the home screen, walk left to right: multi-hotel chain access, then the PMS features. Click the logged-in user, show My Profile, and switch on dark mode. Mention CLOUD is fully responsive on any browser or device — same URL, same login, any screen size. The dashboard works like an operational command centre for the day.",
+  highlights:["Native cloud since 2009","AWS — European data centres","Zero-downtime monthly releases","Multi-hotel chain access","Elastic FASI search bar","Fully responsive, any device","No local installation or server management"],
+  notes:"Demo tip: use # before a keyword in the search bar to jump directly to configuration screens (e.g. #rate). This is a great power-user trick to show during the demo.",
+  clickpath:["Log in → home screen appears automatically","Left sidebar → multi-hotel chain switcher (top left)","Click logged-in user (bottom left) → My Profile → switch Dark Mode on","Walk dashboard left to right: Arrivals / Departures / In House / Move tiles","Point out business date (top right) — shows which operational day the system is on","Click any KPI tile (e.g. Arrivals) → jumps directly to the detailed list","Point out Reservation Enquiry button and Cash Register in action bar"],screenshot:null},
+  {id:"reservation",title:"Reservation enquiry & creating a booking",sub:"The core sales-facing flow",
+  talktrack:"There are 3 ways to create a reservation. Room Plan: drag and drop onto the dates, add guest and rate code, book. Room Type Plan: same drag-and-drop approach. The preferred way is Reservation Enquiry: go to dashboard, click new reservation top right, type the guest name or create a new profile, click check. You'll see all rate codes and availability room by room — hover any rate code to see exactly what's included. Choose room type and rate code from the grid. The system will automatically prompt to send a payment link — click create and the reservation is made. On the reservation screen you can manage the rate night by night. Before adding to cart, explain the options: Cancel resets the choice, Book creates the reservation immediately, Add to Cart saves it to finalise later. Open the shopping basket and show the automated reminder — this prevents human error if you get interrupted mid-booking.",
+  highlights:["3 ways to book","Shopping basket + automated reminder","Hover rate code to preview inclusions","Payment link auto-sent to guest email","Night-by-night rate management","Sharer functionality on reservation screen"],
+  notes:"Rates are connected to Synix. Two-way SiteMinder connection for rates already created in protel — not for creating new rate categories.",
+  clickpath:["Dashboard → click New Reservation (top right)","Type guest name → select or click Create new profile","Enter stay dates and room count → click Check","Hover over any rate code → preview inclusions","Choose room type (column) + rate code (row) from grid","System prompts to send payment link → confirm → reservation created","Alternative: Add to Cart → open shopping basket → show automated reminder"],screenshot:null},
+  {id:"traces",title:"Traces & packages",sub:"Operational notes and automated workflows",
+  talktrack:"In Traces, select a template — for example a prosecco bottle on arrival — assign it to a department or person, and decide if it's a standard note or an alert. Set validity: every day, a rule, or a specific time. Status is open or closed; if closed you can add comments. Packages combine multiple traces into one — for a special arrival you might bundle prosecco, chocolate box, and spa access into a single package template that distributes all the traces automatically across departments. Rules are tied to room type and rate code, so they can trigger automatically based on the booking.",
+  highlights:["Trace templates","Department and person assignment","Alert vs standard note","Packages bundle multiple traces","Rules tied to room type and rate code","Automatic trace distribution"],
+  notes:"",clickpath:["Open a reservation → click Traces tab","Click + → select a trace template (e.g. prosecco)","Assign to department or person → set as note or alert","Set validity: every day / rule / specific time","Traces → Packages → select template containing multiple items","Package auto-distributes all traces to relevant departments"],screenshot:null},
+  {id:"checkin",title:"Check-in wizard",sub:"Three-step guided flow with digital registration",
+  talktrack:"Go to dashboard, click arrivals, find the guest name using filters. Double-click the reservation to open it. The check-in wizard has 3 steps accessed via the ellipses button. Step 1, Summary: confirm reservation details are correct. You can do the pre-auth directly here — click Pre Auth under billing, open the cash register if it's the first check-in of the day, choose the terminal, enter the amount, and it saves automatically. If the pre-auth is not captured it is automatically released on the departure day so the process stays clean. Step 2, Guest Details: optionally use digital registration — the guest can complete missing details digitally on a tablet, reducing paperwork. There is also an optional integration for ID and passport scanning via tools like Atria Scan, which captures guest data automatically and reduces typing errors at peak arrivals. Step 3, Room Allocation: select the room, click check in. If electronic key cards are in use there is one extra step.",
+  highlights:["Standardised 3-step process","Pre-auth handled in Step 1","Automatic pre-auth release on departure if not captured","Digital registration card in Step 2","Optional ID/passport scanning integration","Automatic room assignment","Digital key cutting","Bulk check-in supported"],
+  notes:"Demo tip: make sure a Planet terminal is connected to the demo environment before starting if you plan to show the pre-auth live. If a dirty or occupied room warning appears during the demo, click Yes and keep going — don't let it break the flow.",
+  clickpath:["Dashboard → Arrivals tile","Use filters to find guest","Double-click reservation → reservation screen opens","Click ellipses (...) → Check in Wizard","Step 1 Summary → Pre Auth under Billing → open cash register → select terminal → enter amount → confirm","Step 2 Guest Details → show digital registration card option","Step 3 Room Allocation → select room → click Check in","(If key cards active) → follow key cutting step"],screenshot:null},
+  {id:"roomplan",title:"Room plan & room type plan",sub:"Daily operations and room management",
+  talktrack:"Room Type Plan shows how many rooms remain available for each category on any given date — an overview of availability, allotments, and occupancy across all room types. From here you can create a single or group reservation via drag and drop. Room Plan shows individual room status and can display up to 8 weeks. From the Room Plan you can schedule a room move by dragging a reservation to another room — the system indicates green if the room can be moved, or blue if it's occupied or pre-blocked. Right-click on any reservation for quick operational actions without leaving the planning view — this is a real productivity advantage. Hover over a reservation to see key details without opening it, which saves time during busy operations.",
+  highlights:["Room Type Plan: availability at a glance","Up to 8 weeks view","Drag and drop room moves","Right-click for quick actions without leaving view","Hover to preview reservation details","Duplicate guest profile merge","Create reservations from both views"],
+  notes:"Demo tip: show the right-click function on a reservation in the Room Plan — it's a small detail that impresses operations-focused prospects.",
+  clickpath:["Left sidebar → Front Desk → Room Type Plan","Show availability columns by room type across dates","Drag and drop to create reservation","Left sidebar → Front Desk → Room Plan","Settings (top right) → extend view up to 8 weeks","Hover over a reservation → preview details without opening","Right-click a reservation → show quick action menu","Drag reservation to new room → green = can move, blue = blocked"],screenshot:null},
+  {id:"checkout",title:"Check-out & invoicing",sub:"Where the feature richness really shows",
+  talktrack:"From the dashboard, go to departures, choose the guest, click checkout. The invoice screen shows all line items. You can add an unlimited number of invoices and drag and drop charges between them — for example splitting accommodation onto one invoice for the company and extras like the bar bill onto a second invoice for the guest personally. This is extremely common in business travel. Click payment and choose the method. The money symbol next to a name indicates it's linked to a fiscal/company account — you can use a saved pre-auth or take payment via terminal. The Planet terminal auto-detects the card type, you just select EFT. There's also check out with open balance — useful if the guest is still in the hotel having lunch but needs to check out the room first.",
+  highlights:["Unlimited invoices per reservation","Drag and drop charge splitting","Auto card-type detection on Planet terminal","Check out with open balance","Bulk check-out","PMS and payments in one workflow — Planet differentiator"],
+  notes:"Demo tip: add a minibar item during the demo checkout if no extras are visible, to show how easy it is to post a charge directly during the checkout flow.",
+  clickpath:["Dashboard → Departures tile","Select guest → click Check out","Invoice screen → add second invoice if needed","Drag and drop charges between invoices","Click Payment → choose method (EFT, cash, etc.)","Money symbol name = company account → use pre-auth or terminal","Check out → Close invoice","Alternative: Check out with open balance → room checked out, invoice stays open"],screenshot:null},
+  {id:"housekeeping",title:"Housekeeping",sub:"Mobile-first operational tool",
+  talktrack:"The housekeeping dashboard summarises all rooms by HK status. The entire module is mobile responsive — housekeeping teams can update room status directly from a smartphone or tablet on the floors, in real time, without returning to a back office computer. From the management screen you can update room status via drag and drop. Set up attendance sheets: add your team members and protel distributes work equally across them automatically, with the ability to rebalance manually via drag and drop. Sheets can print per employee or push to mobile — mobile is better as it also supports lost-and-found logging, maintenance task creation including photos, and live trace updates. Minibar charges can also be posted to the guest folio directly from mobile.",
+  highlights:["Full mobile responsive design","Real-time room status updates from the floor","Attendant sheets auto-distribute rooms","Multi-language sheet printing","Integrated lost and found","Minibar posting from mobile","Maintenance tasks with photo from mobile","Reception and HK work from the same live data"],
+  notes:"",clickpath:["Left sidebar → Housekeeping → Dashboard","Left sidebar → Housekeeping → Management","Click column header to filter by status","Drag and drop room to new status","Left sidebar → Housekeeping → Attendant Sheets → Create","Add team members → auto-distribution → Save and Print","Mobile view: switch browser to mobile → show same HK data adapted to screen"],screenshot:null},
+  {id:"profiles",title:"Guest profiles",sub:"Built for luxury-level guest data",
+  talktrack:"Protel Cloud is designed for luxury hotels where capturing detailed guest information is essential. You can add multiple addresses, link corporate guests to company profiles, capture occupation, licence plate, and passport number. In the user-defined section you can create fully custom tabs and fields specific to your property — these are entirely bespoke. Automatic room preferences will place a guest into their preferred room type when making a new reservation. The marketing section links fields to your CRM — which CRM depends on the specific integration your property uses. Membership cards capture loyalty programme details. Profile documents capture document reference numbers — note we cannot store actual copies of guest identity documents themselves. The profile is fully GDPR-compliant with privacy and data processing settings built in.",
+  highlights:["Multiple addresses per profile","Company profile linking for corporates","Fully custom user-defined fields","Automatic room preference assignment","CRM marketing field linking (partner-dependent)","Loyalty programme and membership cards","GDPR privacy settings built in","File and document attachments"],
+  notes:"Cannot store copies of guest ID documents — only document reference number and place of issue. CRM integration capability depends on the specific partner and integration configured for that property.",
+  clickpath:["Dashboard → search bar → type guest name","Open profile → tour all tabs: Contact, Address, Personal Info, Additional Info, User Defined","Preferences tab → room preferences → automatic assignment","Marketing tab → CRM field linking","Membership Cards tab → loyalty programme","Documents tab → reference number and issue details","Security tab → GDPR and data processing settings"],screenshot:null},
+  {id:"nightaudit",title:"Night audit & end of day",sub:"Mandatory daily close — cannot be skipped",
+  talktrack:"End of Day runs every night and is mandatory — it cannot be skipped. The night audit closes the payment machine because we use pre-authorisation management with an automatic top-up system. Each night, the system checks the pre-auth amount against the folio balance. If the folio balance is higher than the pre-auth, the pre-auth amount is automatically adjusted upward to match — the hotel is never left exposed. It also manages automated deposit collection: a payment link is sent to the client automatically and the system tracks receipt.",
+  highlights:["Mandatory — must run every night","Closes payment machine at end of day","Automatic pre-auth top-up if folio exceeds pre-auth","Automated deposit collection link sent to guest","Folio vs pre-auth reconciliation is automatic"],
+  notes:"Do not go deep into the End of Day process during a first-level demo. Simply explain the purpose and reassure the customer that the day is properly closed and reports are generated automatically.",
+  clickpath:["Left sidebar → End of Day","Review checklist items","Click Start End of Day","System runs pre-auth check automatically","End of Day completes → system ready for next business date"],screenshot:null},
+  {id:"central",title:"protel Central",sub:"Multi-property management from one environment",
+  talktrack:"protel Central has 3 pillars. Central Profiles: the same guest profile is shared across all hotels in the chain — find a profile in Central, make a change in one PMS property, return to Central and the change has followed you. Central Reservations: add, edit, or delete reservations across all properties without logging in and out of each individual PMS. Central Configuration: build a configuration shell and copy it to one or many hotels at once.",
+  highlights:["Single profile shared across all properties","Edit reservations for any property from one screen","Configuration copied to multiple hotels at once","Multi-property room type plan","No need to log in and out per property"],
+  notes:"",clickpath:["Switch from PMS to Central module (top of sidebar)","Central Profiles → search guest → open profile → make change","Return to Central → confirm change is reflected","Central → Reservations → Reservation Enquiry → multi-property view","Central → System Data → Configuration → select item → copy to multiple hotels"],screenshot:null},
+  {id:"groups",title:"Groups & allotments",sub:"Blocking rooms for parties and contracts",
+  talktrack:"Quick Groups are for smaller parties — create one from Room Plan or Room Type Plan in seconds, much faster than most competing PMS systems. Allotments are for larger contracted arrangements — open an existing allotment, reference the different types such as deducting versus non-deducting, and the guarantee and cancellation policies. Import a prepared rooming list using the mapping tool, and show the manual rooming list update flow that does not require accessing each reservation individually.",
+  highlights:["Quick Groups created in seconds","Deducting vs non-deducting allotment types","Rooming list import with mapping tool","Manual rooming list update without per-reservation access","Guarantee and cancellation policies"],
+  notes:"Ask Marcel for the exact practical difference between deducting and non-deducting allotments — confirm before including in training.",
+  clickpath:["Front Desk → Room Plan → drag multiple rooms → Create Quick Group","Open previously prepared Quick Group → Add Reservation","Left sidebar → Groups → Allotments → open existing allotment","Reference allotment type and guarantee policy","Allotment → Import Rooming List → upload file → mapping tool → confirm"],screenshot:null},
+  {id:"reporting",title:"Reporting & analytics",sub:"100+ reports, active lists, and live analytics",
+  talktrack:"Three things to cover: the full standard PMS reporting suite — run the Manager's Report, show file format options, filters, and send via email. Active Lists — customisable, printable system screens. Demonstrate by editing the Arrivals list, saving it, and reopening via User Defined Lists. Analytics — walk through each pulse: property, reservation, history, pickup. Do not open reports during a first-level demo unless the customer specifically asks — explain the purpose and offer to share examples after the session.",
+  highlights:["100+ standard reports","Multiple file format export options","Send report via email directly from system","Active Lists: customisable and printable","User Defined Lists for saved views","Analytics: RevPAR, ADR, historical turnover, VIP arrivals"],
+  notes:"First-level demo tip: mention reports and analytics briefly, show the Help Center instead of going deep. Report examples can be shared after the meeting.",
+  clickpath:["Left sidebar → Reporting","Select Manager's Report → run → show format and email options","Left sidebar → Reporting → Active Lists → Arrivals","Customise columns → save → reopen from User Defined Lists","Left sidebar → Analytics → walk through each pulse"],screenshot:null},
+  {id:"mice",title:"MICE",sub:"Meetings, incentives, conferences and events",
+  talktrack:"Start with the Event Plan — a screen similar to Room Plan. Open a previously created event with multiple agenda items, multiple rooms booked against the same event. Mention the History button for tracking all changes. Cover Bookable Features, where MICE equipment is booked and tracked together with in-house events. Show the reservations linked to the event — they can be added or removed at any time.",
+  highlights:["Event Plan mirrors Room Plan layout","Detailed agenda per event","Multiple rooms per event","Full change history tracking","Bookable equipment features","Linked reservations, addable and removable"],
+  notes:"Lead with MICE only if the prospect manages conference or event facilities. Skip or keep brief otherwise.",
+  clickpath:["Left sidebar → MICE → Event Plan","Open previously created event","Show Agenda tab → multiple items and timing","Show Rooms tab → multiple rooms for same event","History button → tracked changes","Bookable Features tab → equipment items","Reservations tab → linked room bookings"],screenshot:null},
+  {id:"poscrm",title:"POS, F&B and CRM integrations",sub:"What protel Cloud does and doesn't do natively",
+  talktrack:"Protel Cloud does not include a native F&B or point-of-sale module. Restaurant, bar, room service, and spa activity is handled through third-party POS integrations such as Lightspeed, which is widely used across Europe. When the POS integration is correctly configured, charges post automatically to the guest folio in real time — this is not a manual process. Split billing is also possible depending on the POS setup. For CRM, there is no single default — it depends on the country, the hotel segment, and the partner ecosystem. Cendyn and Revinate are both relevant depending on the use case. The data flow can be one-way or two-way depending on the specific integration, and the granularity of data exchanged also varies. The core principle: protel Cloud's value is the open ecosystem and the ability to integrate with the right partner for each client's needs. Always identify the client's existing systems before making any integration promises.",
+  highlights:["No native POS or F&B module — always third-party","Lightspeed widely used in Europe","POS charges post automatically to folio when correctly integrated","No single default CRM — country and segment dependent","CRM sync can be one-way or two-way depending on partner","1,200+ partners available via protel.io marketplace"],
+  notes:"⚠️ Never overpromise native functionality. Always ask: what POS, CRM, RMS, and channel manager does this client currently use? Validate integration scope with the relevant partner or internal team before committing to the customer.",
+  clickpath:[],screenshot:null},
+  {id:"presales",title:"When to escalate to pre-sales",sub:"Know when to hand over to a solution consultant",
+  talktrack:"For deeper or more technical demonstrations, submit a pre-sales request in Salesforce before contacting a solution consultant — submitting the request is mandatory first. Go to the opportunity in Salesforce and use the Request Pre Sales action. Make sure all relevant solution areas are selected and the demo language is noted in comments. The opportunity must be properly qualified: MEDPICC completed and a commercial quote already available. Opportunities with zero ARR will be rejected. Below €10,000 ARR: reviewed case by case. Above €30,000 ARR: a solution consultant should be involved from the discovery stage. Your Salesforce notes must include: current PMS, room count, existing tools and integrations, customer pain points, decision process and timeline.",
+  highlights:["Submit Salesforce request before contacting a solution consultant","MEDPICC must be completed","Commercial quote must be available — €0 ARR rejected","Below €10k ARR: case by case","Above €30k ARR: involve solution consultant from discovery","Notes must include current PMS, room count, integrations, pain points"],
+  notes:"The pre-sales request is not just an admin step — it is the handover between you and the solution consultant. The better the qualification, the better the demo will be adapted to the customer's real needs.",
+  clickpath:["Salesforce → open the Opportunity","Click Request Pre Sales action","Select all relevant solution areas (PMS, payments, DCC, etc.)","Add demo language in comments (e.g. French, English)","Ensure MEDPICC is completed and quote is available","Add detailed notes: current PMS, room count, pain points, integrations needed"],screenshot:null},
+  {id:"ar",title:"Accounts receivable",sub:"Optional — include only if time allows or specifically requested",
+  talktrack:"Navigate to Accounts Receivable Overview and point out the standard aging view. Move to Incoming Payments and Payments History and show how easy it is to track and post incoming payments including with commission deductions. Show the Payment Reminder screen and the multiple template options for issuing reminder letters.",
+  highlights:["Standard aging debt overview","Commission-aware payment posting","Multiple reminder letter templates","Payment history tracking"],
+  notes:"Include only if the prospect manages corporate accounts or has significant debt volume. Otherwise skip.",
+  clickpath:["Left sidebar → Cashiering → Accounts Receivable","Overview tab → aging view (0-30, 30-60, 60-90, 90+ days)","Incoming Payments tab → post payment → commission deduction option","Payment Reminder tab → select template → Reminder 1 / 2 / 3"],screenshot:null}
 ];
 
-var QUIZ = [
-  {q:"What cloud provider does protel Cloud partner with?", options:["Google Cloud","AWS","Microsoft Azure","Oracle Cloud"], correct:1},
-  {q:"When was protel Cloud's new UI released to market?", options:["2009","2018","2020","2022"], correct:2},
-  {q:"What are the 3 ways to create a reservation in protel Cloud?", options:["Room Plan, Room Type Plan, Reservation Enquiry","Email, phone, walk-in","Dashboard, Central, Mobile App","Quick Group, Allotment, Direct booking"], correct:0},
-  {q:"When hovering over a rate code in Reservation Enquiry, what do you see?", options:["The number of rooms available","What is included in that rate","The cancellation policy","The guest's history"], correct:1},
-  {q:"How many steps are in the check-in wizard?", options:["2","3","4","5"], correct:1},
-  {q:"In which step of the check-in wizard can you action a pre-auth?", options:["Step 3 Room Allocation","Step 1 Summary","Before arrival via email","Step 2 Guest Details"], correct:1},
-  {q:"On check-out, what does a money symbol next to a name on an invoice indicate?", options:["VIP guest","Outstanding balance","Linked to a fiscal/company account","Loyalty member"], correct:2},
-  {q:"What does 'check out with open balance' allow?", options:["Checking out the room without closing the invoice","Skipping payment entirely","Refunding the guest automatically","Extending the stay"], correct:0},
-  {q:"What are Quick Groups vs Allotments best suited for?", options:["Quick Groups = large contracts, Allotments = small parties","Quick Groups = smaller parties, Allotments = larger contracted arrangements","They are identical features","Quick Groups are only for MICE events"], correct:1},
-  {q:"What are the 3 pillars of protel Central?", options:["Profiles, Reservations, Configuration","Billing, Housekeeping, Reporting","Front Desk, Back Office, Analytics","Check-in, Check-out, Night Audit"], correct:0},
-  {q:"Why is the night audit / End of Day mandatory?", options:["It generates marketing reports","It closes the payment machine and reconciles pre-auth vs folio balance","It books new reservations","It updates housekeeping status only"], correct:1},
-  {q:"What happens automatically if the folio balance exceeds the pre-auth during night audit?", options:["Reservation is cancelled","Flagged for manual review only","Pre-auth amount is automatically adjusted to match","Nothing — carries over to next day"], correct:2},
-  {q:"What CANNOT be stored on a guest profile due to compliance?", options:["Loyalty programme number","Car licence plate","Copies of guest ID documents","Company name"], correct:2},
-  {q:"What is the Attendant Sheets feature in Housekeeping used for?", options:["Booking rooms for events","Distributing rooms equally across housekeepers","Printing guest invoices","Managing minibar charges"], correct:1},
-  {q:"In Reporting, what is an 'Active List'?", options:["A live feed of arrivals only","A customisable, printable system screen that can be saved","A list of active reservations","A real-time occupancy report"], correct:1}
+var TRUEFALSE=[
+  {q:"protel Cloud has a native F&B and restaurant POS module built in.",answer:false,explanation:"protel Cloud does not have a native POS or F&B module. Restaurant, bar, and room service charges are handled through third-party POS integrations such as Lightspeed."},
+  {q:"The dashboard presentation alone can account for around 70% of a first-level demo.",answer:true,explanation:"Correct. For initial meetings, trade shows, or qualification calls, the dashboard overview may be sufficient on its own without going deeper into specific workflows."},
+  {q:"protel Cloud requires a local server installation at the hotel.",answer:false,explanation:"protel Cloud is a true cloud product accessed via any web browser. There is no local installation — the hotel never manages servers or upgrades."},
+  {q:"CRM data sync with protel Cloud is always two-way.",answer:false,explanation:"The direction of CRM data sync depends on the specific partner integration. Some are one-way (protel pushes data out), others are two-way. Always check the specific integration scope."},
+  {q:"The night audit / End of Day is optional and can be skipped if the hotel is busy.",answer:false,explanation:"End of Day is mandatory every night. It closes the payment machine, reconciles pre-auth against folio balances, and manages deposit collection. It cannot be skipped."},
+  {q:"protel Cloud is fully responsive and works on any device — smartphone, tablet, or desktop.",answer:true,explanation:"Correct. protel Cloud adapts to any screen size. Same URL, same login, any device. Particularly useful for housekeeping teams working on the floors."},
+  {q:"If a pre-auth is not captured at check-in, the hotel has to manually release it.",answer:false,explanation:"Pre-auths are automatically released on the departure day if not captured. The process stays clean and controlled without manual intervention."},
+  {q:"The recommended RMS partner for protel Cloud at Planet is Duetto.",answer:false,explanation:"The preferred RMS partner at Planet is currently RoomPriceGenie. Duetto is a known integration but not the preferred partner."},
+  {q:"A KAM can submit a pre-sales request without having a commercial quote in Salesforce.",answer:false,explanation:"The opportunity must have a commercial quote available. Opportunities with €0 ARR will be rejected. MEDPICC must also be completed before submitting."},
+  {q:"Using the # symbol in protel Cloud's search bar lets you jump directly to configuration screens.",answer:true,explanation:"Correct. Typing #rate for example takes you directly to the rate configuration screen. A useful power-user shortcut to demonstrate during a demo."},
+  {q:"protel Cloud includes a native revenue management system with competitor benchmarking.",answer:false,explanation:"protel Cloud includes tools to manage daily rates but does not have a native RMS. The preferred partner for revenue management is RoomPriceGenie."},
+  {q:"SiteMinder is the only channel manager that integrates with protel Cloud.",answer:false,explanation:"Multiple channel managers integrate with protel Cloud. Common ones include SiteMinder, D-EDGE (popular in France), and Hotel-Spider (used in Switzerland). The right channel manager depends on the country and client context."},
+  {q:"Minibar charges can be posted directly from the housekeeping mobile view.",answer:true,explanation:"Correct. Housekeeping staff can post minibar charges to the guest folio directly from their smartphone or tablet without returning to a desktop."},
+  {q:"The same demo should be delivered to every customer to ensure consistency.",answer:false,explanation:"Demos must always be adapted to the customer type and the pain points identified during discovery. A 5-star hotel needs a different demo focus than a business hotel or a multi-property group."}
 ];
 
-var CHECKLIST = [
-  "Can explain protel Cloud's cloud-native positioning and AWS partnership in 30 seconds without looking at notes",
+var QUIZ=[
+  {q:"What cloud provider does protel Cloud partner with?",options:["Google Cloud","AWS","Microsoft Azure","Oracle Cloud"],correct:1},
+  {q:"What are the 3 ways to create a reservation?",options:["Room Plan, Room Type Plan, Reservation Enquiry","Email, phone, walk-in","Dashboard, Central, Mobile App","Quick Group, Allotment, Direct booking"],correct:0},
+  {q:"What does hovering over a rate code in Reservation Enquiry show you?",options:["Number of rooms available","What is included in that rate","The cancellation policy","The guest's stay history"],correct:1},
+  {q:"How many steps are in the check-in wizard?",options:["2","3","4","5"],correct:1},
+  {q:"What happens to a pre-auth if it is not captured during the stay?",options:["The hotel must manually release it","It is automatically released on departure day","It is charged in full automatically","It rolls over to the next stay"],correct:1},
+  {q:"On check-out, what does a money symbol next to a name on an invoice indicate?",options:["VIP guest","Outstanding balance","Linked to a fiscal/company account","Loyalty member"],correct:2},
+  {q:"What does 'check out with open balance' allow?",options:["Checking out the room without closing the invoice","Skipping payment entirely","Refunding the guest automatically","Extending the stay"],correct:0},
+  {q:"What are the 3 pillars of protel Central?",options:["Profiles, Reservations, Configuration","Billing, Housekeeping, Reporting","Front Desk, Back Office, Analytics","Check-in, Check-out, Night Audit"],correct:0},
+  {q:"Why is the night audit / End of Day mandatory?",options:["It generates marketing reports","It closes the payment machine and reconciles pre-auth vs folio balance","It books new reservations","It updates housekeeping status only"],correct:1},
+  {q:"Which POS system is widely used alongside protel Cloud in Europe?",options:["Oracle MICROS","Lightspeed","Agilysys","Mews POS"],correct:1},
+  {q:"What is Planet's preferred RMS partner for protel Cloud?",options:["Duetto","IDeaS","RoomPriceGenie","Revinate"],correct:2},
+  {q:"What CANNOT be stored on a guest profile due to compliance?",options:["Loyalty programme number","Car licence plate","Copies of guest ID documents","Company name"],correct:2},
+  {q:"What does the # shortcut in protel Cloud's search bar do?",options:["Opens a new reservation","Searches guest profiles only","Jumps directly to configuration screens","Filters the room plan"],correct:2},
+  {q:"For a pre-sales request, what is the minimum required before submitting in Salesforce?",options:["A verbal agreement from the client","MEDPICC completed and a commercial quote available","Just the client's name and hotel","A signed NDA"],correct:1},
+  {q:"What is the Attendant Sheets feature in Housekeeping used for?",options:["Booking rooms for events","Distributing rooms equally across housekeepers automatically","Printing guest invoices","Managing minibar charges"],correct:1}
+];
+
+var GM_QUESTIONS=[
+  {tag:"ops",tagLabel:"Operations",q:"We have 3 restaurants and a spa. How will protel Cloud manage charges from those outlets on the guest folio?",a:"protel Cloud does not have a native POS or spa module — these are handled through third-party integrations. When the POS integration is correctly configured (for example with Lightspeed), charges from any outlet post automatically to the guest folio in real time without any manual posting. Split billing is also possible depending on the POS capabilities — for example charging accommodation to a company account and F&B to the guest personally. The right POS integration depends on your market and current setup, which we would assess together."},
+  {tag:"ops",tagLabel:"Operations",q:"What happens if a housekeeper marks the wrong room as clean on their phone?",a:"The housekeeping module is fully mobile responsive and updates the PMS in real time. If a mistake is made, the room status can be corrected immediately from the same mobile view — or by the supervisor from the housekeeping management screen. Reception and housekeeping are always working from the same live data, so any correction is immediately visible across the system."},
+  {tag:"ops",tagLabel:"Operations",q:"How does protel handle VIP guests and their preferences across multiple stays?",a:"protel Cloud builds a rich guest profile that carries full stay history, room preferences, loyalty membership, and any custom user-defined fields your property sets up. Automatic room preference rules will assign a VIP guest to their preferred room type when a new reservation is created. Marketing fields link to your CRM for broader relationship management. The profile is the control centre — everything about that guest is in one place and follows them across every stay."},
+  {tag:"ops",tagLabel:"Operations",q:"Can a guest check out of their room but still be in the hotel for lunch?",a:"Yes — protel Cloud has a check out with open balance function. This allows the team to check out the room without closing the invoice. The guest can continue to charge to their folio during lunch, and the invoice is closed and settled afterwards when they are ready to leave."},
+  {tag:"tech",tagLabel:"Technical",q:"We currently use a different PMS. How complex is the migration?",a:"That's a question best handled in a deeper technical discussion with our solution consultants, who can assess your current setup, data volume, and integration requirements. What I can tell you is that protel Cloud has a structured implementation process and a large ecosystem of integrations — over 1,200 certified partners — so connectivity with your existing channel manager, CRM, or POS can typically be maintained."},
+  {tag:"tech",tagLabel:"Technical",q:"How do you handle system downtime or outages?",a:"protel Cloud is hosted on AWS in European data centres with enterprise-grade security and reliability standards. Every monthly release happens in the background with zero downtime — the hotel never experiences a maintenance window. There is also a Cloud Status page accessible directly from the Help Center in protel that gives live visibility on service availability and incident history."},
+  {tag:"integrations",tagLabel:"Integrations",q:"We already use Salesforce as our CRM. Does protel connect to it?",a:"CRM integration depends on the specific partner and integration available. Whether a Salesforce connection exists for protel Cloud would need to be validated with our partner or technical team for your specific use case. What I can confirm is that protel Cloud's guest profiles include a Marketing tab designed to link fields to CRM systems, and the platform has over 1,200 certified integration partners via protel.io. I'll confirm the Salesforce integration scope and come back to you."},
+  {tag:"integrations",tagLabel:"Integrations",q:"We use a revenue management system already. Can it connect to protel?",a:"protel Cloud integrates with revenue management systems. Our preferred partner at Planet is currently RoomPriceGenie. If you use a different RMS such as Duetto, for example, that integration can also push rates directly into protel Cloud automatically when correctly configured — no manual rate entry required. The right approach depends on which RMS you currently use and the specific integration scope, which we would validate together."},
+  {tag:"payments",tagLabel:"Payments",q:"How does protel handle pre-authorisations and what happens if a guest's card declines?",a:"Pre-authorisations are managed directly within the protel Cloud billing screen — the Planet payment terminal is integrated so the pre-auth is captured from the PMS without switching systems. Each night, the End of Day process automatically checks the pre-auth amount against the folio balance and tops up the pre-auth if the folio has grown. If a pre-auth is not captured during the stay, it is automatically released on the departure day. For card declines, that is handled at the terminal level — the team is notified and can action a new payment method directly."},
+  {tag:"payments",tagLabel:"Payments",q:"Can guests pay their deposit before arriving?",a:"Yes. protel Cloud supports automated deposit collection via a payment link sent directly to the guest's email. The link goes to a Planet-hosted payment page. Once paid, the deposit is recorded on the reservation automatically. The system also tracks which deposits are outstanding so nothing falls through the cracks."}
+];
+
+var CHECKLIST=[
+  "Watched the full How To 1st Level Demo Protel Cloud training video before starting",
+  "Can explain protel Cloud's cloud-native positioning and AWS partnership in 30 seconds",
+  "Can deliver the dashboard overview confidently without going into detailed workflows",
   "Can create a reservation via Reservation Enquiry including showing rate code hover details",
   "Can demonstrate the shopping basket and automated reminder feature",
   "Can run a full check-in including pre-auth in under 2 minutes",
-  "Can demonstrate a room move and explain duplicate guest profile merge",
+  "Can demonstrate a room move and right-click quick actions in Room Plan",
   "Can perform check-out with multiple invoices and drag-and-drop charge splitting",
-  "Can demonstrate check-out with open balance and explain a real-world use case for it",
+  "Can demonstrate check-out with open balance and give a real-world use case",
   "Can explain housekeeping mobile app and attendant sheet auto-distribution",
-  "Can show at least 3 guest profile fields beyond the basics (user-defined, marketing, membership cards)",
+  "Can show at least 3 guest profile features beyond the basics (user-defined, CRM link, loyalty)",
   "Can explain why night audit is mandatory and what it does to pre-auth balances",
+  "Can explain what protel Cloud does NOT do natively (POS, CRM, RMS) and how to position integrations",
   "Can demonstrate protel Central profile sync across two properties",
-  "Can create a Quick Group from Room Plan in under 30 seconds",
-  "Can run a standard report and demonstrate an Active List customisation",
-  "Comfortable fielding unscripted questions on at least 3 modules without hesitation",
-  "Has completed all 14 study mode sections and scored 80%+ on the quiz"
+  "Can explain when and how to escalate to pre-sales via Salesforce",
+  "Scored 80%+ on the Quiz and 90%+ on True or False",
+  "Comfortable fielding at least 5 GM hypothetical questions without hesitation"
 ];
 
-var state = {
-  progress:{}, quizAnswers:{}, checklistDone:{},
-  activeSection:0, activeTab:"study", tpSection:0, tpLine:0
+var PARTNERS={
+  categories:[
+    {name:"Revenue Management",partners:[
+      {name:"RoomPriceGenie",desc:"Automated revenue management and dynamic pricing",badge:"preferred"},
+      {name:"Duetto",desc:"Enterprise revenue strategy platform",badge:"certified"}
+    ]},
+    {name:"Point of Sale (F&B)",partners:[
+      {name:"Lightspeed",desc:"Widely used POS across European markets",badge:"certified"}
+    ]},
+    {name:"Channel Management",partners:[
+      {name:"SiteMinder",desc:"Global channel manager — two-way rate connection",badge:"certified"},
+      {name:"D-EDGE",desc:"Common in France and French-speaking markets",badge:"certified"},
+      {name:"Hotel-Spider",desc:"Common in Switzerland",badge:"certified"}
+    ]},
+    {name:"CRM",partners:[
+      {name:"Cendyn",desc:"CRM and digital marketing for hospitality",badge:"certified"},
+      {name:"Revinate",desc:"Guest intelligence and CRM platform",badge:"certified"}
+    ]},
+    {name:"Guest Experience",partners:[
+      {name:"Duve",desc:"Digital guest journey and check-in",badge:"certified"},
+      {name:"Oaky",desc:"Upselling and pre-arrival guest engagement",badge:"certified"}
+    ]},
+    {name:"Payments",partners:[
+      {name:"Planet Payments",desc:"Integrated terminal, pre-auth, pay by link — native to Planet PMS",badge:"preferred"}
+    ]}
+  ]
 };
 
-function splitLines(txt) {
-  return txt.split(/(?<=[.!?])\s+/).filter(function(s){ return s.trim().length > 0; });
+var state={progress:{},quizAnswers:{},tfAnswers:{},checklistDone:{},activeSection:0,activeTab:"study",tpSection:0,tpLine:0};
+
+function splitLines(t){return t.split(/(?<=[.!?])\s+/).filter(function(s){return s.trim().length>0;});}
+function saveLocal(){try{localStorage.setItem('protel-trainer-v3',JSON.stringify(state));}catch(e){}}
+function loadLocal(){try{var s=localStorage.getItem('protel-trainer-v3');if(s)state=Object.assign(state,JSON.parse(s));}catch(e){}}
+
+function updateProgress(){
+  var done=Object.keys(state.progress).filter(function(k){return state.progress[k];}).length;
+  var pct=Math.round((done/SECTIONS.length)*100);
+  var fill=document.getElementById('progress-fill');
+  var lbl=document.getElementById('progress-label');
+  if(fill)fill.style.width=pct+'%';
+  if(lbl)lbl.textContent=done+' / '+SECTIONS.length+' sections complete · '+pct+'%';
 }
 
-function saveLocal() {
-  try { localStorage.setItem('protel-trainer-v2', JSON.stringify(state)); } catch(e){}
-}
-function loadLocal() {
-  try {
-    var s = localStorage.getItem('protel-trainer-v2');
-    if (s) state = Object.assign(state, JSON.parse(s));
-  } catch(e){}
-}
-
-function updateProgress() {
-  var done = Object.keys(state.progress).filter(function(k){return state.progress[k];}).length;
-  var pct = Math.round((done/SECTIONS.length)*100);
-  var fill = document.getElementById('progress-fill');
-  var lbl = document.getElementById('progress-label');
-  if (fill) fill.style.width = pct+'%';
-  if (lbl) lbl.textContent = done+' / '+SECTIONS.length+' sections complete · '+pct+'%';
-}
-
-function renderStudy() {
-  var s = SECTIONS[state.activeSection];
-  var navHtml = '<div class="section-nav">';
+function renderStudy(){
+  var s=SECTIONS[state.activeSection];
+  var navHtml='<div class="section-nav">';
   SECTIONS.forEach(function(sec,i){
-    var cls = 'nav-pill'+(state.progress[sec.id]?' done':'')+(i===state.activeSection?' current':'');
-    navHtml += '<div class="'+cls+'" data-idx="'+i+'">'+(i+1)+'. '+sec.title.split(' ').slice(0,2).join(' ')+(state.progress[sec.id]?' ✓':'')+'</div>';
+    var cls='nav-pill'+(state.progress[sec.id]?' done':'')+(i===state.activeSection?' current':'');
+    var words=sec.title.split(' ').slice(0,2).join(' ');
+    navHtml+='<div class="'+cls+'" data-idx="'+i+'">'+(i+1)+'. '+words+(state.progress[sec.id]?' ✓':'')+'</div>';
   });
-  navHtml += '</div>';
-
-  var html = navHtml;
-  html += '<div id="progress-wrap" class="progress-wrap">';
-  html += '<div class="progress-label"><span id="progress-label"></span><span>Study progress</span></div>';
-  html += '<div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div></div>';
-  html += '<div class="card">';
-  html += '<div class="card-title">'+(state.activeSection+1)+'. '+s.title+'</div>';
-  html += '<div class="card-sub">'+s.sub+'</div>';
-
-  if (s.screenshot) {
-    html += '<img src="'+s.screenshot+'" class="screenshot-img" alt="'+s.title+' screenshot" />';
-  } else {
-    html += '<div class="screenshot-placeholder"><div class="ph-icon">📸</div><strong>Screenshot not added yet</strong><br/>Once you have protel access, send me a screenshot of this screen and I\'ll embed it here with click hotspots.</div>';
-  }
-
-  if (s.clickpath && s.clickpath.length) {
-    html += '<div class="block-label" style="margin-bottom:8px;">Click path</div>';
-    html += '<ol class="clickpath-list">';
+  navHtml+='</div>';
+  var html=navHtml;
+  html+='<div id="progress-wrap" class="progress-wrap"><div class="progress-label"><span id="progress-label"></span><span>Study progress</span></div><div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div></div>';
+  html+='<div class="card">';
+  html+='<div class="card-title">'+(state.activeSection+1)+'. '+s.title+'</div>';
+  html+='<div class="card-sub">'+s.sub+'</div>';
+  if(s.screenshot){html+='<img src="'+s.screenshot+'" class="screenshot-img" alt="'+s.title+'" />';}
+  else if(s.id!=='before'&&s.id!=='poscrm'&&s.id!=='presales'){html+='<div class="screenshot-placeholder">📸 <strong>Screenshot coming soon</strong><br/>Send a screenshot of this screen after getting protel access and it will be embedded here.</div>';}
+  if(s.clickpath&&s.clickpath.length){
+    html+='<div class="block-label">Click path</div><ol class="clickpath-list">';
     s.clickpath.forEach(function(step,i){
-      var parts = step.split('→');
-      var formatted = parts.map(function(p,pi){
-        return pi < parts.length-1 ? p.trim()+'<span class="clickpath-arrow"> →</span>' : ' '+p.trim();
-      }).join('');
-      html += '<li class="clickpath-item"><span class="clickpath-num">'+(i+1)+'</span><span>'+formatted+'</span></li>';
+      var parts=step.split('→');
+      var fmt=parts.map(function(p,pi){return pi<parts.length-1?p.trim()+'<span class="clickpath-arrow"> →</span>':' '+p.trim();}).join('');
+      html+='<li class="clickpath-item"><span class="clickpath-num">'+(i+1)+'</span><span>'+fmt+'</span></li>';
     });
-    html += '</ol>';
+    html+='</ol>';
   }
-
-  html += '<div class="section-divider"></div>';
-  html += '<div class="block-label">Talk track</div>';
-  html += '<p class="talktrack">'+s.talktrack+'</p>';
-  html += '<div class="block-label">Highlights to land</div>';
-  html += '<div class="highlights-grid">';
-  s.highlights.forEach(function(h){ html += '<span class="highlight-chip">'+h+'</span>'; });
-  html += '</div>';
-  if (s.notes) {
-    html += '<div class="block-label">Notes</div><div class="notes-box">'+s.notes+'</div>';
+  html+='<div class="section-divider"></div>';
+  html+='<div class="block-label">Talk track</div><p class="talktrack">'+s.talktrack+'</p>';
+  html+='<div class="block-label">Key highlights</div><div class="highlights-grid">';
+  s.highlights.forEach(function(h){html+='<span class="highlight-chip">'+h+'</span>';});
+  html+='</div>';
+  if(s.notes){
+    var boxClass=s.notes.indexOf('⚠️')>-1?'warning-box':'notes-box';
+    html+='<div class="block-label">Notes</div><div class="'+boxClass+'">'+s.notes+'</div>';
   }
-  html += '<div class="nav-buttons">';
-  html += '<label class="mark-done-label"><input type="checkbox" id="mark-done-cb"'+(state.progress[s.id]?' checked':'')+' /> Mark complete</label>';
-  html += '<div class="btn-pair">';
-  html += '<button class="btn" id="prev-btn"'+(state.activeSection===0?' disabled':'')+'>&larr; Prev</button>';
-  html += '<button class="btn btn-primary" id="next-btn"'+(state.activeSection===SECTIONS.length-1?' disabled':'')+'>Next &rarr;</button>';
-  html += '</div></div></div>';
-
-  document.getElementById('study-view').innerHTML = html;
+  html+='<div class="nav-buttons"><label class="mark-done-label"><input type="checkbox" id="mark-done-cb"'+(state.progress[s.id]?' checked':'')+' /> Mark complete</label>';
+  html+='<div class="btn-pair"><button class="btn" id="prev-btn"'+(state.activeSection===0?' disabled':'')+'>&larr; Prev</button>';
+  html+='<button class="btn btn-primary" id="next-btn"'+(state.activeSection===SECTIONS.length-1?' disabled':'')+'>Next &rarr;</button></div></div></div>';
+  document.getElementById('study-view').innerHTML=html;
   updateProgress();
-
-  document.querySelectorAll('.nav-pill').forEach(function(el){
-    el.addEventListener('click', function(){ state.activeSection=parseInt(el.dataset.idx); saveLocal(); renderStudy(); });
-  });
-  document.getElementById('mark-done-cb').addEventListener('change', function(e){
-    state.progress[s.id]=e.target.checked; saveLocal(); updateProgress(); renderStudy();
-  });
-  var pb = document.getElementById('prev-btn');
-  if(pb) pb.addEventListener('click',function(){ if(state.activeSection>0){state.activeSection--;saveLocal();renderStudy();} });
-  var nb = document.getElementById('next-btn');
-  if(nb) nb.addEventListener('click',function(){ if(state.activeSection<SECTIONS.length-1){state.activeSection++;saveLocal();renderStudy();} });
+  document.querySelectorAll('.nav-pill').forEach(function(el){el.addEventListener('click',function(){state.activeSection=parseInt(el.dataset.idx);saveLocal();renderStudy();});});
+  document.getElementById('mark-done-cb').addEventListener('change',function(e){state.progress[s.id]=e.target.checked;saveLocal();updateProgress();renderStudy();});
+  var pb=document.getElementById('prev-btn');if(pb)pb.addEventListener('click',function(){if(state.activeSection>0){state.activeSection--;saveLocal();renderStudy();}});
+  var nb=document.getElementById('next-btn');if(nb)nb.addEventListener('click',function(){if(state.activeSection<SECTIONS.length-1){state.activeSection++;saveLocal();renderStudy();}});
 }
 
-function renderTeleprompter() {
-  var s = SECTIONS[state.tpSection];
-  var lines = splitLines(s.talktrack);
-  if(state.tpLine>=lines.length) state.tpLine=lines.length-1;
-
-  var html = '<div class="tp-meta">';
-  html += '<div class="tp-section-label">'+s.title+'</div>';
-  html += '<div class="tp-counter">'+(state.tpLine+1)+' / '+lines.length+'</div>';
-  html += '</div>';
-  html += '<div class="tp-stage">';
-  html += '<div class="tp-line">'+lines[state.tpLine]+'</div>';
-  html += '<div class="tp-hint">Click Next line to continue →</div>';
-  html += '</div>';
-  html += '<div class="tp-controls">';
-  html += '<button class="btn" id="tp-prev-line"'+(state.tpLine===0?' disabled':'')+'>&larr; Back</button>';
-  html += '<button class="btn btn-primary" id="tp-next-line"'+(state.tpLine===lines.length-1?' disabled':'')+'>Next line &rarr;</button>';
-  html += '</div>';
-  html += '<div class="tp-controls">';
-  html += '<button class="btn" id="tp-prev-sec"'+(state.tpSection===0?' disabled':'')+'>&larr; Prev section</button>';
-  html += '<button class="btn" id="tp-next-sec"'+(state.tpSection===SECTIONS.length-1?' disabled':'')+'>Next section &rarr;</button>';
-  html += '</div>';
-  html += '<div class="tp-section-nav">';
-  SECTIONS.forEach(function(sec,i){
-    var cls='nav-pill'+(i===state.tpSection?' current':'');
-    html+='<div class="'+cls+'" data-tpidx="'+i+'">'+(i+1)+'. '+sec.title.split(' ')[0]+'</div>';
-  });
-  html += '</div>';
-
-  document.getElementById('teleprompter-view').innerHTML = html;
-
-  document.querySelectorAll('[data-tpidx]').forEach(function(el){
-    el.addEventListener('click',function(){ state.tpSection=parseInt(el.dataset.tpidx); state.tpLine=0; saveLocal(); renderTeleprompter(); });
-  });
-  var pl = document.getElementById('tp-prev-line');
-  if(pl) pl.addEventListener('click',function(){ if(state.tpLine>0){state.tpLine--;saveLocal();renderTeleprompter();} });
-  var nl = document.getElementById('tp-next-line');
-  if(nl) nl.addEventListener('click',function(){ var l=splitLines(SECTIONS[state.tpSection].talktrack); if(state.tpLine<l.length-1){state.tpLine++;saveLocal();renderTeleprompter();} });
-  var ps = document.getElementById('tp-prev-sec');
-  if(ps) ps.addEventListener('click',function(){ if(state.tpSection>0){state.tpSection--;state.tpLine=0;saveLocal();renderTeleprompter();} });
-  var ns = document.getElementById('tp-next-sec');
-  if(ns) ns.addEventListener('click',function(){ if(state.tpSection<SECTIONS.length-1){state.tpSection++;state.tpLine=0;saveLocal();renderTeleprompter();} });
+function renderTeleprompter(){
+  var s=SECTIONS[state.tpSection];
+  var lines=splitLines(s.talktrack);
+  if(state.tpLine>=lines.length)state.tpLine=lines.length-1;
+  var html='<div class="tp-meta"><div class="tp-section-label">'+s.title+'</div><div class="tp-counter">'+(state.tpLine+1)+' / '+lines.length+'</div></div>';
+  html+='<div class="tp-stage"><div class="tp-line">'+lines[state.tpLine]+'</div><div class="tp-hint">Click Next line to continue</div></div>';
+  html+='<div class="tp-controls"><button class="btn" id="tp-prev-line"'+(state.tpLine===0?' disabled':'')+'>&larr; Back</button><button class="btn btn-primary" id="tp-next-line"'+(state.tpLine===lines.length-1?' disabled':'')+'>Next line &rarr;</button></div>';
+  html+='<div class="tp-controls"><button class="btn" id="tp-prev-sec"'+(state.tpSection===0?' disabled':'')+'>&larr; Prev section</button><button class="btn" id="tp-next-sec"'+(state.tpSection===SECTIONS.length-1?' disabled':'')+'>Next section &rarr;</button></div>';
+  html+='<div class="tp-section-nav">';
+  SECTIONS.forEach(function(sec,i){html+='<div class="nav-pill'+(i===state.tpSection?' current':'')+'" data-tpidx="'+i+'">'+(i+1)+'. '+sec.title.split(' ')[0]+'</div>';});
+  html+='</div>';
+  document.getElementById('teleprompter-view').innerHTML=html;
+  document.querySelectorAll('[data-tpidx]').forEach(function(el){el.addEventListener('click',function(){state.tpSection=parseInt(el.dataset.tpidx);state.tpLine=0;saveLocal();renderTeleprompter();});});
+  var pl=document.getElementById('tp-prev-line');if(pl)pl.addEventListener('click',function(){if(state.tpLine>0){state.tpLine--;saveLocal();renderTeleprompter();}});
+  var nl=document.getElementById('tp-next-line');if(nl)nl.addEventListener('click',function(){var l=splitLines(SECTIONS[state.tpSection].talktrack);if(state.tpLine<l.length-1){state.tpLine++;saveLocal();renderTeleprompter();}});
+  var ps=document.getElementById('tp-prev-sec');if(ps)ps.addEventListener('click',function(){if(state.tpSection>0){state.tpSection--;state.tpLine=0;saveLocal();renderTeleprompter();}});
+  var ns=document.getElementById('tp-next-sec');if(ns)ns.addEventListener('click',function(){if(state.tpSection<SECTIONS.length-1){state.tpSection++;state.tpLine=0;saveLocal();renderTeleprompter();}});
 }
 
-function renderQuiz() {
-  var answered = Object.keys(state.quizAnswers).length;
-  var correct = 0;
-  Object.keys(state.quizAnswers).forEach(function(k){ if(state.quizAnswers[k]===QUIZ[k].correct) correct++; });
+function renderTrueFalse(){
+  var answered=Object.keys(state.tfAnswers).length;
+  var correct=0;
+  Object.keys(state.tfAnswers).forEach(function(k){if(state.tfAnswers[k]===TRUEFALSE[k].answer)correct++;});
+  var html='<div class="stats-row"><div class="stat-card"><div class="stat-num">'+answered+'/'+TRUEFALSE.length+'</div><div class="stat-label">Answered</div></div>';
+  html+='<div class="stat-card"><div class="stat-num" style="color:var(--green)">'+correct+'</div><div class="stat-label">Correct</div></div>';
+  html+='<div class="stat-card"><div class="stat-num" style="color:var(--accent)">'+(answered?Math.round((correct/answered)*100):0)+'%</div><div class="stat-label">Accuracy</div></div></div>';
+  TRUEFALSE.forEach(function(item,i){
+    var ans=state.tfAnswers[i];
+    var answered_i=ans!==undefined;
+    html+='<div class="tf-card"><div class="tf-q">'+(i+1)+'. '+item.q+'</div><div class="tf-options">';
+    [true,false].forEach(function(val){
+      var label=val?'True':'False';
+      var cls='tf-opt';
+      if(answered_i){if(val===item.answer)cls+=' reveal-correct';else if(val===ans)cls+=' selected-wrong';}
+      html+='<div class="'+cls+'" data-ti="'+i+'" data-val="'+val+'">'+label+'</div>';
+    });
+    html+='</div>';
+    if(answered_i){html+='<div class="tf-explanation show">'+item.explanation+'</div>';}
+    else{html+='<div class="tf-explanation">'+item.explanation+'</div>';}
+    html+='</div>';
+  });
+  html+='<span class="reset-link" id="tf-reset">Reset answers</span>';
+  document.getElementById('truefalse-view').innerHTML=html;
+  document.querySelectorAll('.tf-opt').forEach(function(el){
+    el.addEventListener('click',function(){
+      var ti=parseInt(el.dataset.ti);
+      if(state.tfAnswers[ti]!==undefined)return;
+      state.tfAnswers[ti]=(el.dataset.val==='true');
+      saveLocal();renderTrueFalse();
+    });
+  });
+  var r=document.getElementById('tf-reset');if(r)r.addEventListener('click',function(){state.tfAnswers={};saveLocal();renderTrueFalse();});
+}
 
-  var html = '<div class="stats-row">';
-  html += '<div class="stat-card"><div class="stat-num">'+answered+'/'+QUIZ.length+'</div><div class="stat-label">Answered</div></div>';
-  html += '<div class="stat-card"><div class="stat-num" style="color:var(--green)">'+correct+'</div><div class="stat-label">Correct</div></div>';
-  html += '<div class="stat-card"><div class="stat-num" style="color:var(--accent)">'+(answered?Math.round((correct/answered)*100):0)+'%</div><div class="stat-label">Accuracy</div></div>';
-  html += '</div>';
-
+function renderQuiz(){
+  var answered=Object.keys(state.quizAnswers).length;
+  var correct=0;
+  Object.keys(state.quizAnswers).forEach(function(k){if(state.quizAnswers[k]===QUIZ[k].correct)correct++;});
+  var html='<div class="stats-row"><div class="stat-card"><div class="stat-num">'+answered+'/'+QUIZ.length+'</div><div class="stat-label">Answered</div></div>';
+  html+='<div class="stat-card"><div class="stat-num" style="color:var(--green)">'+correct+'</div><div class="stat-label">Correct</div></div>';
+  html+='<div class="stat-card"><div class="stat-num" style="color:var(--accent)">'+(answered?Math.round((correct/answered)*100):0)+'%</div><div class="stat-label">Accuracy</div></div></div>';
   QUIZ.forEach(function(item,i){
-    html += '<div class="quiz-card"><div class="quiz-q">'+(i+1)+'. '+item.q+'</div><div class="quiz-options">';
+    html+='<div class="quiz-card"><div class="quiz-q">'+(i+1)+'. '+item.q+'</div><div class="quiz-options">';
     item.options.forEach(function(opt,oi){
       var cls='quiz-opt';
-      if(state.quizAnswers[i]!==undefined){
-        if(oi===item.correct) cls+=' reveal-correct';
-        else if(oi===state.quizAnswers[i]) cls+=' selected-wrong';
-      }
-      html += '<div class="'+cls+'" data-qi="'+i+'" data-oi="'+oi+'">'+opt+'</div>';
+      if(state.quizAnswers[i]!==undefined){if(oi===item.correct)cls+=' reveal-correct';else if(oi===state.quizAnswers[i])cls+=' selected-wrong';}
+      html+='<div class="'+cls+'" data-qi="'+i+'" data-oi="'+oi+'">'+opt+'</div>';
     });
-    html += '</div></div>';
+    html+='</div></div>';
   });
-  html += '<div><span class="reset-link" id="quiz-reset">Reset all answers</span></div>';
-
-  document.getElementById('quiz-view').innerHTML = html;
+  html+='<span class="reset-link" id="quiz-reset">Reset all answers</span>';
+  document.getElementById('quiz-view').innerHTML=html;
   document.querySelectorAll('.quiz-opt').forEach(function(el){
     el.addEventListener('click',function(){
       var qi=parseInt(el.dataset.qi);
-      if(state.quizAnswers[qi]!==undefined) return;
+      if(state.quizAnswers[qi]!==undefined)return;
       state.quizAnswers[qi]=parseInt(el.dataset.oi);
-      saveLocal(); renderQuiz();
+      saveLocal();renderQuiz();
     });
   });
-  var rq = document.getElementById('quiz-reset');
-  if(rq) rq.addEventListener('click',function(){ state.quizAnswers={}; saveLocal(); renderQuiz(); });
+  var r=document.getElementById('quiz-reset');if(r)r.addEventListener('click',function(){state.quizAnswers={};saveLocal();renderQuiz();});
 }
 
-function renderChecklist() {
-  var done = Object.keys(state.checklistDone).filter(function(k){return state.checklistDone[k];}).length;
-  var html = '<div class="cert-progress">';
-  html += '<div class="cert-num">'+done+' / '+CHECKLIST.length+'</div>';
-  html += '<div class="cert-label">items confirmed ready · '+(done===CHECKLIST.length?'🎉 Ready for certification exam!':'Keep going — you\'ve got this')+'</div>';
-  html += '</div>';
-  html += '<div class="card">';
+function renderGM(){
+  var html='<div class="card" style="margin-bottom:1rem;"><div class="card-title">GM hypothetical questions</div><div class="card-sub">Practice answering these real-world questions a hotel General Manager might ask. Reveal the model answer only after you\'ve thought it through yourself.</div></div>';
+  var tags={ops:'Operations',tech:'Technical',payments:'Payments',integrations:'Integrations'};
+  var tagColors={ops:'tag-ops',tech:'tag-tech',payments:'tag-payments',integrations:'tag-integrations'};
+  GM_QUESTIONS.forEach(function(item,i){
+    html+='<div class="gm-card">';
+    html+='<div class="gm-question"><span class="gm-tag '+tagColors[item.tag]+'">'+item.tagLabel+'</span><span>'+item.q+'</span></div>';
+    html+='<button class="gm-reveal-btn" data-gi="'+i+'">Reveal model answer</button>';
+    html+='<div class="gm-answer" id="gm-answer-'+i+'">'+item.a+'</div>';
+    html+='</div>';
+  });
+  document.getElementById('gm-view').innerHTML=html;
+  document.querySelectorAll('.gm-reveal-btn').forEach(function(el){
+    el.addEventListener('click',function(){
+      var gi=el.dataset.gi;
+      var ans=document.getElementById('gm-answer-'+gi);
+      if(ans.classList.contains('show')){ans.classList.remove('show');el.textContent='Reveal model answer';}
+      else{ans.classList.add('show');el.textContent='Hide answer';}
+    });
+  });
+}
+
+function renderChecklist(){
+  var done=Object.keys(state.checklistDone).filter(function(k){return state.checklistDone[k];}).length;
+  var html='<div class="cert-progress"><div class="cert-num">'+done+' / '+CHECKLIST.length+'</div>';
+  html+='<div class="cert-label">'+(done===CHECKLIST.length?'🎉 Ready for certification exam!':'items confirmed ready — keep going')+'</div></div>';
+  html+='<div class="card">';
   CHECKLIST.forEach(function(item,i){
-    html += '<div class="checklist-item">';
-    html += '<input type="checkbox" data-ci="'+i+'"'+(state.checklistDone[i]?' checked':'')+' />';
-    html += '<span class="checklist-text'+(state.checklistDone[i]?' done':'')+'">'+item+'</span>';
-    html += '</div>';
+    html+='<div class="checklist-item"><input type="checkbox" data-ci="'+i+'"'+(state.checklistDone[i]?' checked':'')+' />';
+    html+='<span class="checklist-text'+(state.checklistDone[i]?' done':'')+'">'+item+'</span></div>';
   });
-  html += '</div>';
-  document.getElementById('checklist-view').innerHTML = html;
+  html+='</div>';
+  document.getElementById('checklist-view').innerHTML=html;
   document.querySelectorAll('[data-ci]').forEach(function(el){
-    el.addEventListener('change',function(){ state.checklistDone[el.dataset.ci]=el.checked; saveLocal(); renderChecklist(); });
+    el.addEventListener('change',function(){state.checklistDone[el.dataset.ci]=el.checked;saveLocal();renderChecklist();});
   });
 }
 
-function switchTab(tab) {
-  state.activeTab = tab;
-  ['study','teleprompter','quiz','checklist'].forEach(function(t){
-    document.getElementById(t+'-view').style.display = t===tab?'block':'none';
+function renderPartners(){
+  var html='<div class="card" style="margin-bottom:1rem;"><div class="card-title">Ecosystem partners</div>';
+  html+='<div class="card-sub">protel Cloud\'s value comes from its open ecosystem — over 1,200 certified integrations via protel.io. Below are the key partners by category. This section will grow as Planet certifies and prioritises additional partners.</div>';
+  html+='<div class="warning-box" style="margin-top:1rem;">⚠️ Always identify the client\'s existing systems before recommending a partner. Never overpromise compatibility without validating the integration scope with the relevant partner or internal team first.</div></div>';
+  PARTNERS.categories.forEach(function(cat){
+    html+='<div class="partner-category"><div class="partner-category-title">'+cat.name+'</div><div class="partner-grid">';
+    cat.partners.forEach(function(p){
+      html+='<div class="partner-card"><div class="partner-name">'+p.name+'</div><div class="partner-desc">'+p.desc+'</div>';
+      if(p.badge==='preferred')html+='<span class="partner-badge badge-preferred">⭐ Preferred</span>';
+      else html+='<span class="partner-badge badge-certified">✓ Certified</span>';
+      html+='</div>';
+    });
+    html+='</div></div>';
   });
-  document.querySelectorAll('.tab-btn').forEach(function(el){
-    el.classList.toggle('active', el.dataset.tab===tab);
+  html+='<div class="partner-coming"><div class="partner-coming-icon">🔜</div><div class="partner-coming-title">More partners coming</div><div class="partner-coming-sub">Additional certified and preferred partners will be added here as they are confirmed. Contact your manager or check protel.io for the full marketplace.</div></div>';
+  document.getElementById('partners-view').innerHTML=html;
+}
+
+function switchTab(tab){
+  state.activeTab=tab;
+  ['study','teleprompter','truefalse','quiz','gm','checklist','partners'].forEach(function(t){
+    document.getElementById(t+'-view').style.display=t===tab?'block':'none';
   });
+  document.querySelectorAll('.tab-btn').forEach(function(el){el.classList.toggle('active',el.dataset.tab===tab);});
   saveLocal();
 }
 
-document.querySelectorAll('.tab-btn').forEach(function(el){
-  el.addEventListener('click',function(){ switchTab(el.dataset.tab); });
-});
-
+document.querySelectorAll('.tab-btn').forEach(function(el){el.addEventListener('click',function(){switchTab(el.dataset.tab);});});
 loadLocal();
-renderStudy();
-renderTeleprompter();
-renderQuiz();
-renderChecklist();
+renderStudy();renderTeleprompter();renderTrueFalse();renderQuiz();renderGM();renderChecklist();renderPartners();
 switchTab(state.activeTab||'study');
-
 })();
 </script>
 </body>
